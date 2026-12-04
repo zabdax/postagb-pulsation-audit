@@ -54,3 +54,20 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# ---------------------------------------------------------------------------
+# v3.7 stress audit and final-paper build: local-only material
+# ---------------------------------------------------------------------------
+# Raw duplicate of the downloaded GitHub Actions artifact (same files as the
+# published results/validation_v37_stress/ top level)
+results/validation_v37_stress/_cloud_bundle/
+# Pipeline scratch directory created by the audit scripts
+results/validation_v37_stress/_pipeline_cwd/
+# Console logs carry machine-specific paths; the results are in the CSV/JSON files
+results/validation_v37_stress/*.log
+# Scratch output written by tests/test_likelihood_math_v37.py
+results/test_artifacts_v37/
+# Proofreading renders made by scripts/verify_final_v37.py
+paper/rendered_final/
+# arXiv submission tarball (build product of scripts/verify_final_v37.py)
+dist/

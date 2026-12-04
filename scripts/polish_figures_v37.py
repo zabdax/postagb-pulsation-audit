@@ -16,7 +16,16 @@ Fixes applied:
   4. fig4 (manuscript Figure 4): caption-matched open triangle, damping floor,
      and red-noise legend label.
   5. fig5/fig6: clean math-text labels and caption-matched marker semantics.
+
+Part 2 (stress-audit integration):
+  * every figure is saved with bbox_inches="tight", pad_inches=0.12 so long
+    y-tick labels (e.g. "IRAS Z02229+6208" in fig5) keep a left margin;
+  * fig6 (left) plots the dense 2001-point profile-likelihood |Pdot|_95 from
+    results/validation_v37_stress/profile_pdot_constant_check.csv
+    (column dense_ul95_exact) instead of the locked 121-point grid value;
+  * set FIGS=fig5,fig6 to write only selected figures.
 """
+import os
 from pathlib import Path
 import math
 import re
@@ -56,9 +65,16 @@ def pretty(name):
     return s.replace("-", "−")  # typographic minus in designations
 
 
+ONLY = {s.strip() for s in os.environ.get("FIGS", "").split(",") if s.strip()}
+
+
 def save(fig, filename):
     path = OUT / filename
-    fig.savefig(path, bbox_inches="tight")
+    if ONLY and filename.split("_", 1)[0] not in ONLY:
+        plt.close(fig)
+        print(f"  skipped {path.name} (FIGS={','.join(sorted(ONLY))})")
+        return
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.12)
     plt.close(fig)
     print(f"  wrote {path.name}")
 
@@ -194,6 +210,9 @@ tess = pd.read_csv(BASE / "results" / "tess_hot_census.csv")
 inj = pd.read_csv(BASE / "results" / "injection_calibration.csv")
 cat = pd.read_csv(BASE / "prepared" / "master_catalog_enriched.csv")
 ep = pd.read_csv(BASE / "results" / "ep_floors_summary.csv")
+STRESS = ROOT / "results" / "validation_v37_stress"
+pdot_dense = (pd.read_csv(STRESS / "profile_pdot_constant_check.csv")
+              .set_index("canon")["dense_ul95_exact"])
 
 cool["canon"] = cool["canon"].astype(str)
 m2 = cool["oscillatory_vs_M4"].astype(bool).to_numpy()
@@ -445,9 +464,11 @@ print("Fig 6: drift and TESS")
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.2, 4.4))
 ep_map = {canon(r["target"]): float(r["ep_0.0136"]) for _, r in ep.iterrows()}
 ep0136 = np.array([ep_map[canon(r)] for r in cool["canon"]])
+pdot_ul_dense = cool["canon"].map(pdot_dense).to_numpy(dtype=float)
+assert np.isfinite(pdot_ul_dense).all()
 for is_m2 in (True, False):
     sel = m2 == is_m2
-    ax1.scatter(cool["p1"].to_numpy()[sel], cool["pdot_ul95_dpyr"].to_numpy()[sel],
+    ax1.scatter(cool["p1"].to_numpy()[sel], pdot_ul_dense[sel],
                 color="navy", marker="o", s=48,
                 facecolors="navy" if is_m2 else "none",
                 label=r"$|\dot{P}|_{95}$, $M_2$" if is_m2 else r"$|\dot{P}|_{95}$, $M_4$ (open)")
