@@ -1,0 +1,25 @@
+\begin{deluxetable*}{lrrrrcrcrl}
+\tablecaption{Six-Model Bayesian Evidence Ladder, Damping Quality Factors, and Stochastic Amplitudes for the Cool Sample\label{tab:cool_bayes}}
+\tablewidth{0pt}
+\tabletypesize{\scriptsize}
+\tablehead{
+\colhead{Target} & \colhead{$\Delta\ln Z$} & \colhead{$\Delta\ln Z$} & \colhead{$\Delta\ln Z$} & \colhead{$Q_{50}$ [$Q_{025}, Q_{95}$]} & \colhead{$Q_{\rm res}$} & \colhead{$\sigma_{50}$ [95\% CI]} & \colhead{$s_b$} & \colhead{$\mathrm{ESS}_{\min}$} & \colhead{Classification} \\
+\colhead{} & \colhead{($M_1-M_2$)} & \colhead{($M_{1,\mathrm{AM}}-M_2$)} & \colhead{($M_2-M_4$)} & \colhead{} & \colhead{} & \colhead{(mag)} & \colhead{} & \colhead{} & \colhead{}
+}
+\startdata
+IRAS 22223+4327 & $-$895.7 & $-$823.9 & +38.9 & 3.58 [2.35, 5.25] & 6.63 & 0.048 [0.040, 0.059] & 0.78 & 1513 & Oscillatory SHO \\
+IRAS 04296+3429 & $-$133.4 & $-$135.9 & +35.3 & 6.35 [3.91, 10.31] & 12.22 & 0.040 [0.032, 0.053] & 0.61 & 1804 & Oscillatory SHO \\
+IRAS 23304+6147 & $-$197.2 & $-$145.5 & +29.3 & 4.82 ($>6.1$) & 6.13 & 0.036 [0.030, 0.045] & 0.75 & 1332 & Oscillatory SHO$^{\rm a}$ \\
+IRAS 19500$-$1709 & $-$542.8 & $-$508.7 & +20.6 & 2.12 [1.42, 2.98] & 16.52 & 0.030 [0.026, 0.034] & 0.92 & 1532 & Oscillatory SHO \\
+IRAS 22272+5435 & $-$1489.0 & $-$1436.1 & +19.5 & 1.81 [1.22, 2.57] & 4.35 & 0.100 [0.087, 0.121] & 0.86 & 1508 & Oscillatory SHO \\
+AFGL 2688 & $-$272.7 & $-$268.0 & +8.3 & 1.90 [1.21, 3.00] & 8.31 & 0.034 [0.029, 0.040] & 0.80 & 1314 & Oscillatory SHO \\
+\hline
+IRAS Z02229+6208 & $-$443.1 & $-$430.7 & +2.9 & 1.36 [0.91, 2.21] & 3.01 & 0.146 [0.123, 0.182] & 0.89 & 1331 & Damped border \\
+IRAS 07134+1005 & $-$376.3 & $-$367.8 & +0.4 & 1.32 [0.88, 1.94] & 10.06 & 0.048 [0.041, 0.057] & 0.83 & 1464 & Damped border \\
+IRAS 05113+1347 & $-$87.3 & $-$83.5 & +0.4 & 1.80 [0.96, 3.72] & 4.81 & 0.178 [0.140, 0.235] & 0.80 & 1274 & Damped border \\
+IRAS 05341+0852 & $-$19.2 & $-$28.4 & $-$0.7 & 2.09 [0.93, 5.24] & 8.88 & 0.021 [0.015, 0.031] & 0.94 & 1225 & Damped border \\
+IRAS 20000+3239 & $-$56.4 & $-$55.1 & $-$63.1 & 0.66 [0.51, 0.95] & 2.24 & 0.346 [0.227, 0.532] & 0.72 & 1539 & Aperiodic $M_4$ \\
+IRAS 21289+5815 & $-$1776.5 & $-$1779.6 & $-$417.4 & 0.50 [0.50, 0.51] & 2.45 & 0.993 [0.964, 1.000] & 0.85 & 1500 & Aperiodic $M_4$ \\
+\enddata
+\tablecomments{Negative $\Delta\ln Z_{M_1-M_2}$ and $\Delta\ln Z_{M_{1,\mathrm{AM}}-M_2}$ favor the damped stochastic oscillator ($M_2$) over the stationary doublet ($M_1$) and seasonally amplitude-modulated doublet ($M_{1,\mathrm{AM}}$); positive $\Delta\ln Z_{M_2-M_4} \ge 5$ favors oscillatory stochastic forcing over aperiodic Mat\'ern-3/2 red noise ($M_4$). The horizontal rule separates the six targets decisively favoring oscillatory $M_2$ (top) from the four strongly damped border targets ($|\Delta\ln Z_{M_2-M_4}| < 3$) and two aperiodic $M_4$ targets (bottom). All 12 stars converged with zero \texttt{maxcall} truncations and $\mathrm{ESS}_{\min} \ge 1225$. $^{\rm a}$Damping quality factor is a lower limit. For IRAS 23304+6147, $Q_{95} = 7.97 > Q_{\rm res} = 6.13$, so the damping quality factor is conservatively reported as a lower limit. Parameter $s_b$ denotes the posterior median amplitude scaling of the secondary optical passband relative to the reference band.}
+\end{deluxetable*}

@@ -1,0 +1,102 @@
+\begin{deluxetable*}{llrrrrrrrrll}
+\tablecaption{Cool Post-AGB Benchmark Sample: Photometric Coverage, Stellar Parameters, and \textit{Gaia} DR3 Astrometric Vetting\label{tab:cool_sample}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Target} & \colhead{Bands} & \colhead{$N_{\rm obs}$} & \colhead{$T_{\rm base}$} & \colhead{$N_{\rm cyc}$} & \colhead{$P_1$} & \colhead{$P_2/P_1$} & \colhead{$T_{\rm eff}$} & \colhead{$L$} & \colhead{RUWE} & \colhead{SED} & \colhead{H2 Tier} \\
+\colhead{} & \colhead{} & \colhead{} & \colhead{(yr)} & \colhead{} & \colhead{(d)} & \colhead{} & \colhead{(K)} & \colhead{($L_\odot$)} & \colhead{} & \colhead{} & \colhead{($\mathrm{RUWE}\le 2.5$)}
+}
+\startdata
+AFGL 2688 & V, Rc & 450 & 9.05 & 53.2 & 62.18 & 0.924 & 6500 & \nodata & \nodata & shell & Exclude\_L \\
+IRAS 04296+3429 & zg, V, zr, Rc & 1321 & 16.96 & 78.2 & 79.22 & 0.908 & 5754 & 6168 & 5.76 & shell & Exclude\_L \\
+IRAS 05113+1347 & V, Rc & 115 & 8.15 & 30.8 & 96.60 & 0.940 & 5012 & 2615 & 6.66 & shell & Exclude\_L \\
+IRAS 05341+0852 & V, Rc & 88 & 8.15 & 56.8 & 52.41 & 0.552 & 6310 & 347 & 12.96 & shell & Exclude\_L \\
+IRAS 07134+1005 & V, Rc, B & 474 & 9.31 & 64.4 & 52.78 & 2.847 & 6457 & 3296 & 0.92 & shell & Tier\_A \\
+IRAS 19500-1709 & V, Rc, B & 840 & 10.07 & 105.7 & 34.78 & 1.299 & 6607 & 5460 & 1.01 & shell & Tier\_A \\
+IRAS 20000+3239 & zg, SP2\_g, SP2\_V & 822 & 9.78 & 14.3 & 249.02 & 0.227 & 5370 & 10300 & 2.25 & shell & Tier\_A \\
+IRAS 21289+5815 & zg, zr, zi & 1881 & 7.56 & 15.7 & 176.17 & 0.571 & 7586 & 22 & 1.36 & unknown & Tier\_B \\
+IRAS 22223+4327 & V, Rc, B & 1122 & 10.08 & 42.4 & 86.73 & 1.051 & 6166 & 2338 & 1.69 & shell & Transition \\
+IRAS 22272+5435 & V, Rc, B & 1134 & 10.08 & 27.9 & 132.06 & 0.916 & 5012 & 6166 & 1.18 & shell & Tier\_A \\
+IRAS 23304+6147 & V, Rc & 389 & 9.00 & 39.2 & 83.82 & 0.838 & 5370 & 5242 & 1.59 & shell & Tier\_A \\
+IRAS Z02229+6208 & V, Rc & 301 & 8.33 & 19.3 & 157.79 & 1.058 & \nodata & \nodata & \nodata & shell & Exclude\_L \\
+\enddata
+\tablecomments{Primary ($P_1$) and pre-whitened secondary ($P_2$) periods are determined via generalized Lomb--Scargle analysis on the detrended multi-band light curves ($N_{\rm cyc} = T_{\rm base}/P_1$). Targets lacking a \textit{Gaia} DR3 astrometric solution or exceeding $\mathrm{RUWE} = 2.5$ are assigned \texttt{Exclude\_L} for luminosity-dependent analyses while remaining in the time-domain coherence and secular-drift audits.}
+\end{deluxetable*}
+
+\begin{deluxetable*}{lrrrrrrccrl}
+\tablecaption{Six-Model Bayesian Evidence Ladder, Damping Quality Factors, and Stochastic Amplitudes for the Cool Sample\label{tab:cool_bayes}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Target} & \colhead{$\Delta\ln Z_{M_1-M_2}$} & \colhead{$\Delta\ln Z_{M_{1,\mathrm{AM}}-M_2}$} & \colhead{$\Delta\ln Z_{M_2-M_4}$} & \colhead{$Q_{50}$ [$Q_{025}, Q_{95}$]} & \colhead{$Q_{\rm res}$} & \colhead{$\sigma_{50}$ [95\% CI]} & \colhead{$s_b$} & \colhead{$\mathrm{ESS}_{\min}$} & \colhead{Classification} \\
+\colhead{} & \colhead{} & \colhead{} & \colhead{} & \colhead{} & \colhead{} & \colhead{(mag)} & \colhead{} & \colhead{} & \colhead{}
+}
+\startdata
+AFGL 2688 & -272.7 & -268.0 & +8.3 & 1.90 [1.21, 3.00] & 8.31 & 0.034 [0.029, 0.040] & 0.80 & 1314 & Oscillatory SHO (resolved $Q$) \\
+IRAS 04296+3429 & -133.4 & -135.9 & +35.3 & 6.35 [3.91, 10.31] & 12.22 & 0.040 [0.032, 0.053] & 0.61 & 1804 & Oscillatory SHO (resolved $Q$) \\
+IRAS 19500-1709 & -542.8 & -508.7 & +20.6 & 2.12 [1.42, 2.98] & 16.52 & 0.030 [0.026, 0.034] & 0.92 & 1532 & Oscillatory SHO (resolved $Q$) \\
+IRAS 22223+4327 & -895.7 & -823.9 & +38.9 & 3.58 [2.35, 5.25] & 6.63 & 0.048 [0.040, 0.059] & 0.78 & 1513 & Oscillatory SHO (resolved $Q$) \\
+IRAS 22272+5435 & -1489.0 & -1436.1 & +19.5 & 1.81 [1.22, 2.57] & 4.35 & 0.100 [0.087, 0.121] & 0.86 & 1508 & Oscillatory SHO (resolved $Q$) \\
+IRAS 23304+6147 & -197.2 & -145.5 & +29.3 & 4.82 ($>6.1$) & 6.13 & 0.036 [0.030, 0.045] & 0.75 & 1332 & Oscillatory SHO ($Q$ lower limit) \\
+\hline
+IRAS Z02229+6208 & -443.1 & -430.7 & +2.9 & 1.36 [0.91, 2.21] & 3.01 & 0.146 [0.123, 0.182] & 0.89 & 1331 & Red-noise / damped border \\
+IRAS 07134+1005 & -376.3 & -367.8 & +0.4 & 1.32 [0.88, 1.94] & 10.06 & 0.048 [0.041, 0.057] & 0.83 & 1464 & Red-noise / damped border \\
+IRAS 05113+1347 & -87.3 & -83.5 & +0.4 & 1.80 [0.96, 3.72] & 4.81 & 0.178 [0.140, 0.235] & 0.80 & 1274 & Red-noise / damped border \\
+IRAS 05341+0852 & -19.2 & -28.4 & -0.7 & 2.09 [0.93, 5.24] & 8.88 & 0.021 [0.015, 0.031] & 0.94 & 1225 & Red-noise / damped border \\
+IRAS 20000+3239 & -56.4 & -55.1 & -63.1 & 0.66 [0.51, 0.95] & 2.24 & 0.346 [0.227, 0.532] & 0.72 & 1539 & Aperiodic red noise ($M_4$) \\
+IRAS 21289+5815 & -1776.5 & -1779.6 & -417.4 & 0.50 [0.50, 0.51] & 2.45 & 0.993 [0.964, 1.000] & 0.85 & 1500 & Aperiodic red noise ($M_4$) \\
+\enddata
+\tablecomments{Negative $\Delta\ln Z_{M_1-M_2}$ and $\Delta\ln Z_{M_{1,\mathrm{AM}}-M_2}$ favor the damped stochastic oscillator ($M_2$) over the stationary doublet ($M_1$) and seasonally amplitude-modulated doublet ($M_{1,\mathrm{AM}}$); positive $\Delta\ln Z_{M_2-M_4} \ge 5$ favors oscillatory stochastic forcing over aperiodic Mat\'ern-3/2 red noise ($M_4$). The horizontal rule separates the six targets decisively favoring oscillatory $M_2$ (top) from the four strongly damped border targets ($|\Delta\ln Z_{M_2-M_4}| < 3$) and two aperiodic $M_4$ targets (bottom). All 12 stars converged with zero \texttt{maxcall} truncations and $\mathrm{ESS}_{\min} \ge 1225$. For IRAS 23304+6147, $Q_{95} = 7.97 > Q_{\rm res} = 6.13$, so the damping quality factor is conservatively reported as a lower limit. Parameter $s_b$ denotes the posterior median amplitude scaling of the secondary optical passband relative to the reference band.}
+\end{deluxetable*}
+
+\begin{deluxetable*}{lrrrrrrrrrr}
+\tablecaption{Secular Period-Drift Limits, Lombard--Koen Diagnostics, and Eddington--Plakidis Random-Walk Floors\label{tab:drift_ep}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Target} & \colhead{$P_1$} & \colhead{$T_{\rm base}$} & \colhead{$\Delta\ln Z_{M_3-M_2}$} & \colhead{$|\dot{P}|_{95}$} & \colhead{$\dot{P}_{\rm LK}$} & \colhead{LK S/N} & \colhead{EP$_{0.002}$} & \colhead{EP$_{0.005}$} & \colhead{EP$_{0.0136}$} & \colhead{EP$_{0.020}$} \\
+\colhead{} & \colhead{(d)} & \colhead{(yr)} & \colhead{} & \colhead{(d yr$^{-1}$)} & \colhead{(d yr$^{-1}$)} & \colhead{} & \colhead{(d yr$^{-1}$)} & \colhead{(d yr$^{-1}$)} & \colhead{(d yr$^{-1}$)} & \colhead{(d yr$^{-1}$)}
+}
+\startdata
+AFGL 2688 & 62.2 & 9.05 & -280.5 & 0.253 & +0.46 & 1.57 & 0.038 & 0.076 & 0.157 & 0.223 \\
+IRAS 04296+3429 & 79.2 & 16.96 & -201.6 & 0.039 & +0.09 & 0.41 & 0.016 & 0.031 & 0.116 & 0.124 \\
+IRAS 05113+1347 & 96.6 & 8.15 & -88.6 & 0.711 & +0.44 & 0.99 & 0.095 & 0.135 & 0.215 & 0.380 \\
+IRAS 05341+0852 & 52.4 & 8.15 & -19.4 & 0.110 & -0.01 & 0.02 & 0.063 & 0.071 & 0.123 & 0.196 \\
+IRAS 07134+1005 & 52.8 & 9.31 & -393.0 & 1.626 & -0.54 & 1.43 & 0.024 & 0.034 & 0.117 & 0.198 \\
+IRAS 19500-1709 & 34.8 & 10.07 & -580.2 & 0.059 & +0.08 & 1.31 & 0.008 & 0.019 & 0.040 & 0.105 \\
+IRAS 20000+3239 & 249.0 & 9.78 & -50.8 & 1.626 & -1.41 & 0.53 & 0.490 & 0.714 & 1.013 & 1.493 \\
+IRAS 21289+5815 & 176.2 & 7.56 & -1797.0 & 1.626 & -0.13 & 0.05 & 0.268 & 0.440 & 0.780 & 1.350 \\
+IRAS 22223+4327 & 86.7 & 10.08 & -963.0 & 0.136 & -0.14 & 0.62 & 0.044 & 0.081 & 0.205 & 0.221 \\
+IRAS 22272+5435 & 132.1 & 10.08 & -1526.3 & 0.874 & +0.59 & 0.45 & 0.094 & 0.125 & 0.288 & 0.468 \\
+IRAS 23304+6147 & 83.8 & 9.00 & -205.9 & 0.578 & -0.16 & 0.23 & 0.082 & 0.095 & 0.265 & 0.260 \\
+IRAS Z02229+6208 & 157.8 & 8.33 & -462.9 & 0.874 & -0.16 & 0.06 & 0.205 & 0.299 & 0.505 & 0.972 \\
+\enddata
+\tablecomments{Column $|\dot{P}|_{95}$ gives the 95\% profile-likelihood upper limit on linear period drift ($\Delta\mathrm{NLL} = 1.9205$); $\dot{P}_{\rm LK}$ and LK S/N report the Lombard--Koen epoch-difference regression slope and its signal-to-noise ratio. Columns EP$_{\epsilon/P}$ list the 99th-percentile spurious $|\dot{P}|$ floor induced solely by cycle-to-cycle random-walk period jitter of fractional amplitude $\epsilon/P$ evaluated on each star's exact observing timestamps via 50 Monte Carlo realizations per grid point. Zero targets clear the secular-drift detection gate.}
+\end{deluxetable*}
+
+\begin{deluxetable*}{lrrrrlrrrrcc}
+\tablecaption{Hot Post-AGB Central Star \textit{TESS} Photometric Census (Per-Sector Polynomial Detrend)\label{tab:tess_hot}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Target} & \colhead{$T_{\rm eff}$} & \colhead{$N_{\rm sec}$} & \colhead{$N_{\rm cad}$} & \colhead{$T_{\rm base}$} & \colhead{Pipeline} & \colhead{$P_{\rm peak}$} & \colhead{Power} & \colhead{99.9\% Thr.} & \colhead{$A_{99.9}$} & \colhead{$N_{\rm conf}$} & \colhead{Flag} \\
+\colhead{} & \colhead{(K)} & \colhead{} & \colhead{} & \colhead{(d)} & \colhead{Status} & \colhead{(d)} & \colhead{} & \colhead{} & \colhead{(mmag)} & \colhead{} & \colhead{}
+}
+\startdata
+BD+13 2491 & 10471 & 2 & 4601 & 765.0 & QLP$^{\dagger}$ & 2.63 & 0.3051 & 0.2604 & 1.59 & 2 & Cand. \\
+CD-68 2300 & 11482 & 6 & 6554 & 2556.4 & SPOC & 6.76 & 0.0465 & 0.1295 & 1.20 & 0 & Null \\
+IRAS 01005+7910 & 22909 & 8 & 8082 & 944.2 & QLP$^{\dagger}$ & 7.52 & 0.0539 & 0.1065 & 34.58 & 0 & Null \\
+IRAS 07171+1823 & 27000 & 2 & 2225 & 50.4 & QLP$^{\dagger}$ & 6.54 & 0.1862 & 0.2821 & 52.11 & 0 & Null \\
+IRAS 16594-4656 & 12589 & 2 & 2616 & 1501.5 & QLP$^{\dagger}$ & 9.24 & 0.2062 & 0.3514 & 25.67 & 0 & Null \\
+IRAS 17311-4924 & 26303 & 5 & 5630 & 2575.0 & QLP$^{\dagger}$ & 5.68 & 0.1143 & 0.1572 & 22.04 & 0 & Null \\
+IRAS 18371-3159 & 26303 & 3 & 3663 & 2228.2 & QLP$^{\dagger}$ & 6.69 & 0.0497 & 0.2217 & 128.65 & 0 & Null \\
+IRAS 18379-1707 & 26303 & 1 & 1178 & 26.7 & QLP$^{\dagger}$ & 4.64 & 0.2472 & 0.5330 & 64.24 & 0 & Null \\
+IRAS 19200+3457 & 11482 & 6 & 7464 & 1849.8 & QLP$^{\dagger}$ & 5.48 & 0.1375 & 0.1723 & 49.85 & 0 & Null \\
+IRAS 19336-0400 & 27700 & 2 & 2159 & 763.3 & QLP$^{\dagger}$ & 4.94 & 0.0626 & 0.1744 & 46.75 & 0 & Null \\
+IRAS 19590-1249 & 26303 & 1 & 1023 & 24.9 & SPOC & 3.25 & 0.1615 & 0.3843 & 53.52 & 0 & Null \\
+IRAS 22023+5249 & 26303 & 2 & 2245 & 51.0 & QLP$^{\dagger}$ & 6.34 & 0.1527 & 0.2687 & 41.98 & 0 & Null \\
+IRAS 22495+5134 & 22000 & 2 & 2251 & 51.0 & QLP$^{\dagger}$ & 4.16 & 0.1227 & 0.1845 & 31.98 & 0 & Null \\
+IRAS 2946-0005 & 18197 & 4 & 4870 & 2202.5 & SPOC & 4.98 & 0.0944 & 0.1324 & 12.73 & 0 & Null \\
+LS 4825 & 26303 & 5 & 5515 & 2201.4 & QLP$^{\dagger}$ & 10.00 & 0.0559 & 0.1330 & 18.59 & 0 & Null \\
+LSE 148 & 15136 & 5 & 5575 & 2547.1 & QLP$^{\dagger}$ & 7.91 & 0.0501 & 0.1107 & 1.19 & 0 & Null \\
+LSE 237 & 15136 & 7 & 7914 & 2141.8 & QLP$^{\dagger}$ & 6.41 & 0.0338 & 0.0884 & 3.44 & 0 & Null \\
+PG 1704+222 & 18197 & 3 & 3310 & 1496.0 & QLP$^{\dagger}$ & 4.60 & 0.0448 & 0.1410 & 4.00 & 0 & Null \\
+\enddata
+\tablecomments{Period searches span $0.1\text{--}10.0\ \mathrm{d}$ (capped at $T_{\rm base}/5$ for single-sector baselines) after per-sector quadratic detrending and JD-to-BTJD normalization. Significance thresholds (99.9\% Thr.) and coherent amplitude upper limits ($A_{99.9}$) derive from 1,000 three-day moving-block bootstrap resamples per target. Column $N_{\rm conf}$ counts individual sectors independently recovering $P_{\rm peak}$ within 5\%. $^{\dagger}$QLP light curves lack FITS \texttt{CROWDSAP} contamination metadata and remain unverified against field blending; BD+13 2491 ($P = 2.63\ \mathrm{d}$, $A_{\rm peak} = 1.73\ \mathrm{mmag}$) is therefore flagged as an unverified candidate requiring SPOC/aperture blending and binary-orbit vetting.}
+\end{deluxetable*}

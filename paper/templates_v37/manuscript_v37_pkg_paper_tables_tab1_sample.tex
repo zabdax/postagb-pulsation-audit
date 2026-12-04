@@ -1,0 +1,23 @@
+\begin{deluxetable*}{llrrrrrrrrll}
+\tablecaption{Cool Post-AGB Benchmark Sample: Photometric Coverage, Stellar Parameters, and \textit{Gaia} DR3 Astrometric Vetting\label{tab:cool_sample}}
+\tablewidth{0pt}
+\tablehead{
+\colhead{Target} & \colhead{Bands} & \colhead{$N_{\rm obs}$} & \colhead{$T_{\rm base}$} & \colhead{$N_{\rm cyc}$} & \colhead{$P_1$} & \colhead{$P_2/P_1$} & \colhead{$T_{\rm eff}$} & \colhead{$L$} & \colhead{RUWE} & \colhead{SED} & \colhead{H2 Tier} \\
+\colhead{} & \colhead{} & \colhead{} & \colhead{(yr)} & \colhead{} & \colhead{(d)} & \colhead{} & \colhead{(K)} & \colhead{($L_\odot$)} & \colhead{} & \colhead{} & \colhead{($\mathrm{RUWE}\le 2.5$)}
+}
+\startdata
+AFGL 2688 & V, Rc & 450 & 9.05 & 53.2 & 62.18 & 0.924 & 6500 & \nodata & \nodata & shell & Exclude\_L \\
+IRAS 04296+3429 & zg, V, zr, Rc & 1321 & 16.96 & 78.2 & 79.22 & 0.908 & 5754 & 6168 & 5.76 & shell & Exclude\_L \\
+IRAS 05113+1347 & V, Rc & 115 & 8.15 & 30.8 & 96.60 & 0.940 & 5012 & 2615 & 6.66 & shell & Exclude\_L \\
+IRAS 05341+0852 & V, Rc & 88 & 8.15 & 56.8 & 52.41 & 0.552 & 6310 & 347 & 12.96 & shell & Exclude\_L \\
+IRAS 07134+1005 & V, Rc, B & 474 & 9.31 & 64.4 & 52.78 & 2.847 & 6457 & 3296 & 0.92 & shell & Tier\_A \\
+IRAS 19500-1709 & V, Rc, B & 840 & 10.07 & 105.7 & 34.78 & 1.299 & 6607 & 5460 & 1.01 & shell & Tier\_A \\
+IRAS 20000+3239 & zg, SP2\_g, SP2\_V & 822 & 9.78 & 14.3 & 249.02 & 0.227 & 5370 & 10300 & 2.25 & shell & Tier\_A \\
+IRAS 21289+5815 & zg, zr, zi & 1881 & 7.56 & 15.7 & 176.17 & 0.571 & 7586 & 22 & 1.36 & unknown & Tier\_B \\
+IRAS 22223+4327 & V, Rc, B & 1122 & 10.08 & 42.4 & 86.73 & 1.051 & 6166 & 2338 & 1.69 & shell & Transition \\
+IRAS 22272+5435 & V, Rc, B & 1134 & 10.08 & 27.9 & 132.06 & 0.916 & 5012 & 6166 & 1.18 & shell & Tier\_A \\
+IRAS 23304+6147 & V, Rc & 389 & 9.00 & 39.2 & 83.82 & 0.838 & 5370 & 5242 & 1.59 & shell & Tier\_A \\
+IRAS Z02229+6208 & V, Rc & 301 & 8.33 & 19.3 & 157.79 & 1.058 & \nodata & \nodata & \nodata & shell & Exclude\_L \\
+\enddata
+\tablecomments{Primary ($P_1$) and pre-whitened secondary ($P_2$) periods are determined via generalized Lomb--Scargle analysis on the detrended multi-band light curves ($N_{\rm cyc} = T_{\rm base}/P_1$). Targets lacking a \textit{Gaia} DR3 astrometric solution or exceeding $\mathrm{RUWE} = 2.5$ are assigned \texttt{Exclude\_L} for luminosity-dependent analyses while remaining in the time-domain coherence and secular-drift audits.}
+\end{deluxetable*}

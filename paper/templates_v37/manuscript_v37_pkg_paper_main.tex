@@ -1,0 +1,296 @@
+%% Submission-ready AASTeX v7.0.1 manuscript for The Astronomical Journal (AJ)
+%% For AJ peer-review submission, uncomment the linenumbers option below:
+%% \documentclass[linenumbers,twocolumn]{aastex701}
+\documentclass[twocolumn]{aastex701}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\input{macros.tex}
+
+\shorttitle{Stochastic Pulsation Coherence in Post-AGB Stars}
+\shortauthors{Shaad}
+
+\submitjournal{AJ}
+
+\begin{document}
+
+\title{Stochastic Damping, Mode Identifiability, and Secular Period-Drift Limits Across Post-AGB Evolution}
+
+\author[orcid=0009-0002-2322-8553,gname=Zubayer Hasan,sname=Shaad]{Zubayer Hasan Shaad}
+\affiliation{Government Tolaram College}
+\email[show]{zubayerhasanshaad@gmail.com}
+\correspondingauthor{Zubayer Hasan Shaad}
+
+\begin{abstract}
+Cool post-asymptotic giant branch (post-AGB) stars exhibit multi-decade optical light variations whose periodograms frequently display closely spaced frequency peaks, raising the long-standing question of whether their amplitude modulation arises from coherent multi-mode beating or stochastically forced, damped oscillation. We construct a calibrated six-model Bayesian evidence ladder comparing stationary harmonics ($M_0$), stationary two-mode beating ($M_1$), smoothly amplitude-modulated beating ($M_{1,\mathrm{AM}}$), a stochastically driven damped simple harmonic oscillator ($M_2$), a linearly chirping oscillator ($M_3$), and aperiodic Mat\'ern-3/2 red noise ($M_4$), analytically marginalizing per-band offsets and incorporating exact multi-band amplitude scaling Jacobians. Calibrated on \NInjPairs{} exact-window synthetic realizations (\NInjFits{} nested-sampling fits), stationary doublets and damped stochastic oscillators separate with zero overlap (\CalibMFPR\% false-positive rate and \CalibMTPR\% true-positive rate at $\Delta\ln Z_{\rm crit} = +\CalibDeltaLnZCrit$), while empirical quality-factor recovery validates the analytic resolution limit $Q_{\rm res} \approx 0.16\,T_{\rm obs}/P$. Applied to \NCoolTargets{} cool post-AGB benchmarks (11 carbon-rich shells and one low-luminosity ZTF target; minimum $\mathrm{ESS} = \MinESS$, zero sampling truncations), $M_2$ decisively beats both $M_1$ and $M_{1,\mathrm{AM}}$ across all \NCoolTargets{} stars ($\Delta\ln Z \le -19.2$). Six carbon-rich shells further prefer oscillatory stochastic forcing over aperiodic red noise ($\Delta\ln Z_{M_2-M_4} = +\OscDlnZMFMin$ to $+\OscDlnZMFMax$), yielding $\sigma_{50} = \OscSigmaMin\text{--}\OscSigmaMax$~mag, five resolved finite quality factors ($Q_{50} = \OscQMin\text{--}\OscQMax$), and one lower limit ($Q > 6.1$ for IRAS~23304+6147); four shells occupy a strongly damped border zone ($|\Delta\ln Z_{M_2-M_4}| < 3$), and two non-Hrivnak light curves favor aperiodic red noise. Zero targets exhibit secular period drift clearing Eddington--Plakidis random-walk floors, with six ruling out thermal-pulse rates below $0.6\ \mathrm{d\ yr}^{-1}$. Extending the audit to \NHotTESS{} hot post-AGB central stars ($T_{\rm eff} = \HotTeffMin\text{--}\HotTeffMax$~K) observed by \textit{TESS} yields \NHotNulls{} strict nulls, five limits below 10~mmag, and one unverified QLP candidate (BD+13~2491, $P = \BDCandPeriod$~d).
+\end{abstract}
+
+\keywords{\uat{Bayesian statistics}{1900} --- \uat{Gaussian Processes regression}{1930} --- \uat{Post-asymptotic giant branch stars}{2121} --- \uat{Protoplanetary nebulae}{1301} --- \uat{Stellar pulsations}{1625} --- \uat{Time series analysis}{1916}}
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+Between the termination of asymptotic giant branch (AGB) mass loss and the photoionization of a planetary nebula, low- and intermediate-mass stars cross the Hertzsprung--Russell diagram at nearly constant luminosity on timescales of $10^2$ to $10^4$~yr \citep{VanWinckel2003,MillerBertolami2016}. As the residual hydrogen-rich envelope thins and the stellar radius contracts, cool F- and G-type post-AGB stars (often surrounded by detached carbon- or oxygen-rich dust shells and classified as protoplanetary nebulae) pulsate with characteristic periods of $30\text{--}160$~d and optical peak-to-peak amplitudes of $0.05\text{--}0.5$~mag \citep{Hrivnak2010,Hrivnak2022,Hrivnak2024}. Because these stars possess low-mass, highly extended convective envelopes with large luminosity-to-mass ratios, their pulsational stability and secular period evolution offer a direct observational probe of envelope mass loss and blueward crossing rates \citep{Fadeyev2019}.
+
+Multi-decade ground-based monitoring campaigns, most notably the Valparaiso Observatory series of \citet{Hrivnak2010,Hrivnak2015,Hrivnak2020,Hrivnak2022,Hrivnak2024}, have revealed two recurring features in cool post-AGB light curves. First, nearly every well-sampled F- and G-type carbon-rich shell object displays strong cycle-to-cycle amplitude variations, and iterative Fourier pre-whitening commonly extracts a secondary period $P_2$ within $5\%\text{--}15\%$ of the primary period $P_1$. Second, searches for the monotonic period decrease expected from rapid blueward contraction have yielded few unambiguous detections on $10\text{--}25$~yr baselines, with apparent period changes frequently reversing sign or fluctuating between observing seasons \citep{Hrivnak2022}.
+
+A persistent interpretive degeneracy underlies both findings. In unevenly sampled, seasonally gapped time series, a single damped harmonic mode subject to stochastic convective or shock excitation produces a broadened Lorentzian power peak. When analyzed with deterministic sinusoidal pre-whitening, that broadened peak naturally splits into two or more closely spaced discrete frequencies that mimic the beating of independent coherent pulsation modes \citep{Breger2006,ForemanMackey2017}. Conversely, if coherent radial or nonradial modes genuinely beat over long timescales, or if a single coherent mode undergoes smooth secular amplitude modulation without stochastic phase wandering, an overly restrictive stationary sinusoid model will artificially favor a flexible Gaussian process (GP) simply because the deterministic model lacks an amplitude envelope. Resolving this ambiguity requires comparing coherent, smoothly modulated, stochastically damped, linearly chirping, and aperiodic red-noise models on an equal statistical footing, calibrated against synthetic light curves drawn on the exact observing cadences of the real targets.
+
+A parallel complication affects evolutionary interpretation. With \textit{Gaia} Data Release~3 \citep{GaiaDR32023}, trigonometric distances have enabled luminosity separation between luminous post-AGB stars ($L \gtrsim 2500\,L_\odot$) and lower-luminosity post-red giant branch (post-RGB) objects ($L \lesssim 1000\,L_\odot$; \citealt{Kamath2015,Kamath2022}). However, cool protoplanetary nebulae are frequently embedded in asymmetric reflection nebulosity or host unresolved binary companions, elevating the \textit{Gaia} Renormalised Unit Weight Error (RUWE) well above the single-star reliability threshold \citep{Lindegren2021}. Unvetted parallax luminosities can therefore misclassify bona fide luminous post-AGB shells as low-luminosity post-RGB stars unless strict astrometric filtering is enforced.
+
+At the hot end of the evolutionary track ($T_{\rm eff} \gtrsim 10{,}000$~K), nonlinear hydrodynamic models predict that radial pulsations decline sharply in amplitude and period as the hydrogen envelope shrinks, with coherent radial amplitudes falling below $\sim 10$~mmag once stars heat into the B-type post-AGB regime \citep{Fadeyev2019}. High-cadence space photometry from the Transiting Exoplanet Survey Satellite (\textit{TESS}; \citealt{Ricker2015}) now covers dozens of Galactic hot post-AGB central stars across multiple 27.4~d sectors, enabling uniform searches for surviving coherent pulsations provided spacecraft orbital aliases (13.7~d and its harmonics), multi-sector timestamp conventions, and aperture crowding are handled systematically.
+
+In this work, we carry out a uniform, calibrated Bayesian audit of pulsation coherence, secular period-drift identifiability, and high-temperature photometric quiescence across Galactic post-AGB evolution. We test four explicit questions on locked archival datasets: (i) whether multi-band cool post-AGB light curves are better explained by coherent beating, smoothly amplitude-modulated beating, damped stochastic oscillation, or aperiodic red noise; (ii) how accurately damping quality factors $Q$ and model-selection Bayes factors can be recovered on real ground-based sampling windows; (iii) whether any cool benchmark exhibits a secular period drift exceeding the stochastic random-walk floor of \citet{Eddington1929}; and (iv) whether hot central stars monitored by \textit{TESS} retain coherent millimagnitude pulsations. Section~\ref{sec:data} describes the sample, astrometric vetting, and preprocessing. Section~\ref{sec:methods} presents the six-model Bayesian ladder, injection-recovery protocol, non-parametric cross-checks, and \textit{TESS} pipeline. Section~\ref{sec:calib} reports the 558-pair calibration benchmarks, Section~\ref{sec:cool_results} details the cool-star inferences and drift limits, Section~\ref{sec:tess_results} presents the 18-star \textit{TESS} census, Section~\ref{sec:discussion} discusses physical implications and sample limitations, and Section~\ref{sec:conclusions} summarizes our conclusions.
+
+% =====================================================================
+\section{Sample, Photometric Data, and Astrometric Vetting}\label{sec:data}
+% =====================================================================
+
+\subsection{Master Catalog and SED Stratification}\label{sec:catalog}
+
+We began from an enriched master compilation of \NCatalogTotal{} Galactic post-AGB, post-RGB, and protoplanetary nebula candidates assembled from the Toru\'n catalog \citep{Szczerba2007}, \textit{Gaia}-based luminosity compilations \citep{Kamath2022}, and the Valparaiso Observatory monitoring lists \citep{Hrivnak2010,Hrivnak2022}. To separate dusty circumstellar disc binaries from detached shell sources, we cross-matched the catalog within $10''$ against the 85 Galactic post-AGB disc binaries compiled by \citet{Kluska2022}, tagging \NKluskaDisc{} catalog entries as \texttt{sed\_class = disc}, and assigned \texttt{shell} classifications and carbon-rich chemistry flags to the well-characterized Hrivnak protoplanetary nebulae.
+
+\subsection{Cool Benchmark Sample and Multi-Band Photometry}\label{sec:cool_data}
+
+To guarantee sufficient cycle coverage and photometric precision for nested-sampling model comparison, we required every cool target to satisfy three pre-specified quality cuts: at least 80 clean photometric epochs after merging near-simultaneous measurements ($\Delta t < 10^{-4}$~d), at least 25 epochs per retained passband, and a total baseline spanning at least five primary pulsation cycles ($T_{\rm base} \ge 5\,P_1$) within the search range $15\text{--}250$~d. We also masked saturated All-Sky Automated Survey for Supernovae Sky Patrol v2 (\texttt{SP2}; \citealt{Hart2023}) photometry on bright stars ($V < 11.8$~mag) or targets already possessing $\ge 200$ higher-precision pointed epochs, avoiding artificial noise inflation from saturated aperture photometry.
+
+After applying these cuts across the archival Valparaiso $BVR_C$ photometry \citep{Hrivnak2022}, Zwicky Transient Facility Data Release~24 ($zg$, $zr$, $zi$ with \texttt{catflags == 0} and HJD converted to $\mathrm{BJD}_{\rm TDB}$; \citealt{Bellm2019}), and unsaturated \texttt{SP2} light curves, \NCoolTargets{} cool targets passed all inclusion thresholds (Table~\ref{tab:cool_sample}). Eleven of the \NCoolTargets{} stars are carbon-rich detached shell protoplanetary nebulae from the classic Hrivnak benchmark sample (AFGL~2688, IRAS~04296+3429, IRAS~05113+1347, IRAS~05341+0852, IRAS~07134+1005, IRAS~19500$-$1709, IRAS~20000+3239, IRAS~22223+4327, IRAS~22272+5435, IRAS~23304+6147, and IRAS~Z02229+6208), and one (IRAS~21289+5815) is a ZTF-monitored low-luminosity candidate ($L = 22.3\,L_\odot$) of unknown SED class. Baselines span $7.56\text{--}16.96$~yr ($14.3\text{--}105.7$ primary cycles), with 88 to 1,881 epochs across two to four optical bands per star.
+
+No disc binaries entered the final cool sample after the epoch and baseline cuts. Accordingly, we do not attempt a population-level disc-versus-shell or post-AGB-versus-post-RGB regression; instead, we treat these \NCoolTargets{} stars as a rigorous identifiability benchmark for cool carbon-rich post-AGB shells alongside a direct diagnostic test of how lower-quality survey light curves behave under the same Bayesian ladder.
+
+\subsection{\textit{Gaia} DR3 RUWE Luminosity Guard}\label{sec:ruwe}
+
+Following \citet{Lindegren2021}, we stratified astrometric reliability using \textit{Gaia} DR3 RUWE: Gold ($\mathrm{RUWE} < 1.4$), Silver ($1.4 \le \mathrm{RUWE} \le 2.5$), and excluded (\texttt{Exclude\_L}) whenever $\mathrm{RUWE} > 2.5$ or no parallax solution exists. Among our \NCoolTargets{} cool stars, \NCoolRUWEExclude{} fail this guard: AFGL~2688 and IRAS~Z02229+6208 lack reliable \textit{Gaia} astrometry due to heavy circumstellar obscuration, while IRAS~04296+3429 ($\mathrm{RUWE} = 5.76$), IRAS~05113+1347 ($\mathrm{RUWE} = 6.66$), and IRAS~05341+0852 ($\mathrm{RUWE} = 12.96$) exhibit severe astrometric excess noise caused by resolved bipolar or elliptical reflection nebulosity. Notably, naive \textit{Gaia} parallax inversion assigns IRAS~05341+0852 a luminosity of $347\,L_\odot$ (nominally placing it in the post-RGB regime), whereas its $\mathrm{RUWE} = 12.96$ invalidates that distance estimate. Only \NCoolRUWEClean{} cool stars retain clean luminosity assignments (five post-AGB \texttt{Tier\_A} shells, one \texttt{Transition} shell IRAS~22223+4327 at $2338\,L_\odot$, and the ZTF \texttt{Tier\_B} object IRAS~21289+5815 at $22.3\,L_\odot$). All \NCoolTargets{} targets are retained in the time-domain coherence and drift analyses, which do not depend on parallax distances.
+
+\subsection{Preprocessing and Baseline Detrending}\label{sec:detrend}
+
+Within each passband, measurements separated by less than $10^{-4}$~d were inverse-variance averaged. We applied a weighted linear detrend per band as the default baseline removal. Whenever a preliminary generalized Lomb--Scargle (GLS) periodogram detected excess low-frequency power ($> 0.25$) at periods longer than 400~d on baselines exceeding 800~d (or slow circumstellar dust dimming, as observed in IRAS~05113+1347 and IRAS~19500$-$1709), the primary analysis adopted a weighted cubic B-spline with 500~d knot spacing (\texttt{spline500}). To verify that model-selection verdicts and coherence parameters do not depend on detrending or band combination choices, every star was refitted across up to four alternative preprocessing variants: opposite detrend (\texttt{linear} versus \texttt{spline500}), $3\sigma$ median-absolute-deviation outlier clipping (\texttt{clip3sig}), $V$-band only (\texttt{v\_only}), and richest single passband (\texttt{single\_band}).
+
+\subsection{Hot Post-AGB \textit{TESS} Sample}\label{sec:tess_data}
+
+To probe pulsation survival at higher effective temperatures, we assembled \textit{TESS} light curves for \NHotTESS{} hot post-AGB central stars ($T_{\rm eff} = \HotTeffMin\text{--}\HotTeffMax$~K) from the \texttt{Tier\_C} subset of our master catalog via \texttt{Lightkurve} \citep{Lightkurve2018}. The census spans \NHotSectorsTot{} sector-star light curves ($1\text{--}8$ sectors per star) with total baselines from \HotBaseMin{} to \HotBaseMax~d (Table~\ref{tab:tess_hot}). During ingestion, we identified and resolved two archival pipeline hazards: duplicate sector downloads mixing SPOC PDCSAP and Quick-Look Pipeline (QLP; \citealt{Huang2020}) extractions, and mixed full Julian Date ($> 2.4 \times 10^6$) versus Barycentric TESS Julian Date ($\mathrm{BTJD} = \mathrm{BJD} - 2{,}457{,}000$) timestamps across sectors of IRAS~17311$-$4924 and LSE~148. We deduplicated repeated timestamps to $10^{-5}$~d, prioritized SPOC PDCSAP over QLP whenever both existed in the same sector, normalized all timestamps to BTJD, and enforced $\texttt{CROWDSAP} \ge 0.80$ whenever FITS crowding metadata were present. Three stars (CD$-$68~2300, IRAS~19590$-$1249, and IRAS~2946$-$0005) have \texttt{SPOC\_verified} crowding fractions; the remaining \NHotQLP{} rely on QLP full-frame extractions lacking \texttt{CROWDSAP} keywords and are explicitly flagged as \texttt{QLP\_unverified}.
+
+\input{tables/tab1_sample.tex}
+
+% =====================================================================
+\section{Statistical Methodology}\label{sec:methods}
+% =====================================================================
+
+\subsection{Multi-Band Generative Model and Analytic Marginalization}\label{sec:multiband}
+
+Cool post-AGB pulsations display wavelength-dependent amplitudes that decrease monotonically from $B$ through $V$ to $R_C$ and $r$ owing to temperature modulation across the pulsation cycle \citep{Hrivnak2010}. Fitting raw multi-band photometry with a single shared variance distorts both the inferred pulsation amplitude and the noise jitter. We therefore anchor the reference passband ($b = 0$, choosing $V$ or $zg$ when available) at $s_0 \equiv 1$ and introduce a free amplitude scale factor $s_b \in [0.3, 1.5]$ for each secondary band $b \ge 1$, together with a band-specific white-noise jitter term $\sigma_{{\rm jit},b} \in [10^{-3}, 0.2]$~mag (log-uniform prior).
+
+For any epoch $i$ observed in band $b(i)$ with formal uncertainty $e_i$, the total diagonal variance is $v_i = e_i^2 + \sigma_{{\rm jit},b(i)}^2$. Under all linear and chirp models ($M_0$, $M_1$, $M_{1,\mathrm{AM}}$, $M_3$), the observation vector $\mathbf{y}$ is modeled as $\mathbf{y} = \mathbf{X}\mathbf{w} + \boldsymbol{\epsilon}$, where $\mathbf{X}$ contains per-band zero-point indicator columns (Gaussian prior width $\sigma_\mu = 0.50$~mag) concatenated with scaled sinusoidal basis columns $s_{b(i)}\phi_k(t_i)$ (prior width $\sigma_w = 0.25$~mag; linear trend prior $0.20$~mag). Integrating out the linear weights $\mathbf{w}$ analytically via the Woodbury matrix identity yields the exact marginal log-likelihood:
+\begin{equation}\label{eq:woodbury}
+\ln \mathcal{L}_{\rm marg} = -\frac{1}{2}\left[\mathbf{y}^\top \mathbf{D}^{-1}\mathbf{y} - \mathbf{b}^\top \mathbf{A}^{-1}\mathbf{b} + \ln|\mathbf{D}| + \ln|\mathbf{A}| + \ln|\boldsymbol{\Lambda}| + N\ln(2\pi)\right],
+\end{equation}
+where $\mathbf{D} = \mathrm{diag}(v_i)$, $\boldsymbol{\Lambda} = \mathrm{diag}(\sigma_{w,k}^2)$, $\mathbf{A} = \mathbf{X}^\top \mathbf{D}^{-1}\mathbf{X} + \boldsymbol{\Lambda}^{-1}$, and $\mathbf{b} = \mathbf{X}^\top \mathbf{D}^{-1}\mathbf{y}$.
+
+For Gaussian process models ($M_2$ and $M_4$), we rescale the data to the reference band via $\tilde{y}_i = y_i / s_{b(i)}$ and $\tilde{v}_i = v_i / s_{b(i)}^2$, applying the exact change-of-variables Jacobian $J = -\sum_{i=1}^N \ln s_{b(i)}$ so that every model is evaluated strictly in the original observed magnitude space. Crucially, to preserve exact prior parity with the linear models without adding $N_{\rm band}$ offset dimensions to the nested sampler, we also marginalize the per-band offsets analytically inside the GP likelihood using the $\mathcal{O}(N)$ inverse operator of \texttt{celerite2} \citep{ForemanMackey2017,ForemanMackey2018}:
+\begin{equation}\label{eq:gp_marg}
+\ln \mathcal{L}_{\rm GP} = \ln \mathcal{L}_0(\tilde{\mathbf{y}}) + \frac{1}{2}\tilde{\mathbf{b}}^\top \tilde{\mathbf{A}}^{-1}\tilde{\mathbf{b}} - \frac{1}{2}\ln|\tilde{\mathbf{A}}| - N_{\rm band}\ln \sigma_\mu - \sum_{i=1}^N \ln s_{b(i)},
+\end{equation}
+where $\ln \mathcal{L}_0(\tilde{\mathbf{y}})$ is the zero-mean GP log-likelihood, $\tilde{\mathbf{X}}$ is the $s_b$-rescaled band-indicator matrix, $\tilde{\mathbf{A}} = \tilde{\mathbf{X}}^\top \mathbf{K}^{-1}\tilde{\mathbf{X}} + \sigma_\mu^{-2}\mathbf{I}$, and $\tilde{\mathbf{b}} = \tilde{\mathbf{X}}^\top \mathbf{K}^{-1}\tilde{\mathbf{y}}$.
+
+\subsection{The Six-Model Bayesian Ladder}\label{sec:ladder}
+
+Each cool target is evaluated under six competing generative hypotheses:
+\begin{enumerate}
+    \item \textbf{$M_0$ (Single Periodic + Harmonic):} A coherent fundamental sinusoid at period $P_1$ plus its second harmonic ($2/P_1$), testing single-mode non-sinusoidal pulsation.
+    \item \textbf{$M_1$ (Stationary Two-Mode Beating):} Two strictly coherent, constant-amplitude sinusoids at independent periods $P_1$ and $P_2$, representing classical multi-mode beating.
+    \item \textbf{$M_{1,\mathrm{AM}}$ (Fair Amplitude-Modulated Doublet):} Two coherent modes at $P_1$ and $P_2$ in which the primary mode carries a smooth quadratic temporal amplitude envelope $(a_0 + a_1 \tau + a_2 \tau^2)\cos(\omega_1 \Delta t) + (b_0 + b_1 \tau + b_2 \tau^2)\sin(\omega_1 \Delta t)$, where $\tau = \Delta t / (0.5\,T_{\rm base}) \in [-1, 1]$ and modulation terms carry prior width $0.5\,\sigma_w$. This model specifically guards against false stochastic detections driven solely by slow seasonal amplitude variation.
+    \item \textbf{$M_2$ (Damped Stochastically Forced Oscillator):} A \texttt{celerite2} \texttt{SHOTerm} Gaussian process with power spectral density
+    \begin{equation}\label{eq:sho}
+    S(\omega) = \sqrt{\frac{2}{\pi}}\,\frac{S_0 \omega_0^4}{(\omega^2 - \omega_0^2)^2 + \omega_0^2 \omega^2 / Q^2},
+    \end{equation}
+    parameterized by undamped period $\rho = 2\pi/\omega_0$, rms stochastic amplitude $\sigma \in [10^{-3}, 1.0]$~mag (log-uniform), and inverse quality factor $\kappa \equiv 1/Q$. Placing a truncated half-normal prior $\kappa \sim \mathcal{N}_+(0, 0.5^2)$ on $[0, 2]$ prevents artificial pile-up at large $Q$ while permitting smooth transition down to the critical-damping limit $Q = 0.5$. As a prior-sensitivity check, we additionally fit a bounded log-uniform $Q$ variant ($Q \in [0.3, \min(30, Q_{\rm res})]$) for every star.
+    \item \textbf{$M_3$ (Linear Period-Drift Chirp):} A coherent mode with linear period evolution $P(t) = P_1 + \dot{P}\Delta t$, instantaneous phase $\phi(t) = 2\pi[\Delta t/P_1 - (\dot{P}/365.25)\Delta t^2 / (2 P_1^2)]$, and signed log-uniform prior $|\dot{P}| \in [10^{-4}, 5.0]\ \mathrm{d\ yr}^{-1}$.
+    \item \textbf{$M_4$ (Aperiodic Red Noise):} A \texttt{celerite2} \texttt{Matern32Term} kernel with amplitude $\sigma \in [10^{-3}, 1.0]$~mag and correlation timescale $\rho_4 \in [1.0, T_{\rm base}]$~d (log-uniform), testing whether an apparent pulsation peak is statistically indistinguishable from non-oscillatory correlated noise.
+\end{enumerate}
+
+To keep nested sampling focused on the physical pulsation modes without omitting the global period-search penalty, we restrict $P_1$ (and $P_2$ in $M_1$, $M_{1,\mathrm{AM}}$) to $\pm 3\%$ log-uniform windows around the GLS pre-whitened seeds and apply the exact analytical Occam prior-volume correction $\Delta\ln Z_{\rm Occam} = \ln[\ln(P_{\rm hi}/P_{\rm lo}) / \ln(250/15)]$ per restricted period parameter. Posterior sampling and marginal evidence integration are performed with \texttt{dynesty} \citep{Speagle2020} using multi-ellipsoidal bounding and random-slice sampling (\texttt{rslice}) with $n_{\rm live} = 250$, stopping criterion $\Delta\ln Z < 0.15$, and a call ceiling of $2.5 \times 10^6$ evaluations. All summary medians and credible intervals are computed from exact importance-weighted posterior resamples. Following \citet{Kass1995}, we adopt $|\Delta\ln Z| \ge 5$ (Bayes factor $> 148$) as decisive evidence.
+
+\subsection{Coherence Resolution Limit and Injection Calibration}\label{sec:calib_method}
+
+For a finite observing baseline $T_{\rm obs}$, an oscillator with coherence time $\tau_{\rm coh} = Q P / \pi$ becomes indistinguishable from a stationary sinusoid once $\tau_{\rm coh} \gtrsim 0.05\,T_{\rm obs}$, corresponding to an analytic damping-resolution boundary
+\begin{equation}\label{eq:qres}
+Q_{\rm res} = \frac{T_{\rm obs}}{6.4\,P} \approx 0.16\,\frac{T_{\rm obs}}{P}.
+\end{equation}
+We treat $Q$ as resolved only when the 95th percentile of its posterior satisfies $Q_{95} \le Q_{\rm res}$; otherwise we report $Q > Q_{\rm res}$ as a conservative lower limit.
+
+To calibrate decision thresholds and test $Q_{\rm res}$ empirically under realistic seasonal gaps, we generated \NInjPairs{} synthetic multi-band light curves (\NInjFits{} nested-sampling fits) directly on the exact timestamps and error bars of three representative observing windows spanning short, intermediate, and long baselines: IRAS~21289+5815 ($T_{\rm base} = 7.56$~yr), IRAS~07134+1005 ($9.31$~yr), and IRAS~04296+3429 ($16.96$~yr). On each window, we injected four ground-truth regimes ($P_1 = 85$~d, $P_2 = 89.25$~d, amplitude $0.10$~mag, secondary band scale $s_b = 0.78$, jitter $0.015$~mag): 25 stationary doublets ($M_1$), 25 smoothly modulated doublets ($M_{1,\mathrm{AM}}$), 100 damped stochastic oscillators ($M_2$, 25 each at $Q_{\rm true} \in \{2, 5, 15, 50\}$), and 36 chirping oscillators ($M_3$, 12 each at $\dot{P}_{\rm true} \in \{-0.2, -0.5, -1.5\}\ \mathrm{d\ yr}^{-1}$).
+
+\subsection{Non-Parametric Diagnostics and Eddington--Plakidis Floors}\label{sec:nonparam}
+
+Alongside Bayesian evidence ratios, we compute four independent time-domain diagnostics for every cool target:
+\begin{enumerate}
+    \item \textbf{AR(1)-Calibrated Weighted Wavelet Z-Transform (WWZ):} Evaluating the \citet{Foster1996} wavelet statistic across a $30 \times 24$ period--time grid centered on $P_1 \pm 30\%$, calibrated against 200 continuous-time AR(1) red-noise surrogates on each star's exact timestamps to measure persistent single-ridge and dual-ridge fractions above the 99\% global false-alarm surface.
+    \item \textbf{Breger Phase-Lag Test:} Dividing each light curve into seven temporal bins to measure instantaneous amplitude variation and unwrapped phase shifts at $P_1$; true two-mode beating requires an abrupt $\sim\pi$ phase jump coinciding with amplitude minima \citep{Breger2006}.
+    \item \textbf{Lombard--Koen Epoch-Difference Regression:} Testing whether consecutive cycle-averaged $O-C$ differences exhibit a statistically significant linear slope free of cumulative random-walk autocorrelation \citep{Lombard1993}.
+    \item \textbf{Profile-Likelihood $|\dot{P}|_{95}$ and Eddington--Plakidis Floors:} Computing 95\% profile-likelihood upper limits on linear period drift ($\Delta\mathrm{NLL} = 1.9205$) using a fine-plus-coarse grid search over $\dot{P} \in [-2, +2]\ \mathrm{d\ yr}^{-1}$ followed by local bounded polishing to eliminate seasonal cycle-slip aliases. We compare every limit against the 99th-percentile spurious $|\dot{P}|$ floor produced by cycle-to-cycle random-walk period jitter $\epsilon/P \in \{0.002, 0.005, 0.0136, 0.020, 0.050\}$ (50 Monte Carlo realizations per grid point on each star's exact timestamps; \citealt{Eddington1929}). A star passes our secular-drift detection gate only if $\Delta\ln Z_{M_3-M_2} \ge 5$, $\dot{P} < 0$ at $\ge 3\sigma$, $|\dot{P}|$ exceeds the $\epsilon/P = 0.0136$ random-walk floor, $P_1$ and $P_2$ share the same drift sign, and $T_{\rm base} \ge 15$~yr.
+\end{enumerate}
+
+\subsection{\textit{TESS} Hot Central-Star Periodogram Protocol}\label{sec:tess_method}
+
+For each of the \NHotTESS{} hot post-AGB targets, we converted sector fluxes to relative millimagnitudes, clipped $5\sigma$ outliers, and removed instrumental ramps via a per-sector second-order polynomial fit rather than narrow running-median filters that distort multi-day signals. Light curves exceeding 6,000 cadences were binned to 30~min intervals. To avoid \textit{TESS}'s 13.7~d spacecraft orbital period and 27.4~d sector-edge systematics, we restricted period searches to $P \in [0.1, \min(10.0, T_{\rm base}/5)]$~d on a 6,000-frequency GLS grid. We derived 99.9\% false-alarm power thresholds and corresponding coherent amplitude upper limits $A_{99.9} = \sqrt{2\,p_{99.9}}\,\sigma_y$ from 1,000 moving-block bootstrap resamples using a 3~d block length to preserve correlated multi-day red noise. A detection requires: (i) global peak power exceeding the 99.9\% bootstrap threshold, (ii) independent recovery of $P_{\rm peak}$ within 5\% in at least two separate \textit{TESS} sectors ($N_{\rm conf} \ge 2$), and (iii) exclusion of the spacecraft half-orbit alias window $[6.5, 7.2]$~d on \texttt{QLP\_unverified} light curves.
+
+% =====================================================================
+\section{Exact-Window Injection Calibration}\label{sec:calib}
+% =====================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig3_injection_calibration.pdf}
+\caption{Exact-window injection-recovery calibration across \NInjPairs{} synthetic realizations (\NInjFits{} nested-sampling fits) evaluated on the observing cadences of IRAS~21289+5815, IRAS~07134+1005, and IRAS~04296+3429. Left: separation in $\Delta\ln Z(M_1 - M_2)$ between injected stationary doublets ($M_1$, $N = \NInjMOne$) and damped stochastic oscillators ($M_2$, $N = \NInjMTwo$), showing zero overlap across the operational gate $\Delta\ln Z_{\rm crit} = +\CalibDeltaLnZCrit$. Right: empirical fraction of synthetic $M_2$ light curves with resolved finite quality factors ($Q_{95} \le Q_{\rm res}$) as a function of injected $Q_{\rm true}$, matching the analytic transition at median $Q_{\rm res} = \CalibQResMed$.\label{fig:calib}}
+\end{figure*}
+
+Figure~\ref{fig:calib} summarizes the \NInjPairs{}-pair injection-recovery experiment. Across all three observing windows, stationary two-mode doublets ($M_1$, $N = \NInjMOne$) yield strictly positive Bayes factors $\Delta\ln Z(M_1 - M_2) \in [+\CalibMOneMin, +\CalibMOneMax]$ (median $+\CalibMOneMed$), whereas damped stochastic oscillators ($M_2$, $N = \NInjMTwo$) yield strictly negative values $\Delta\ln Z(M_1 - M_2) \in [\CalibMTwoMin, \CalibMTwoMax]$ (median $\CalibMTwoMed$, 99th percentile $\CalibMTwoPNN$). Because the empirical 99th percentile of $M_2$ lies far below zero, clamping the operational acceptance gate for coherent beating to $\Delta\ln Z_{\rm crit} = \max(+5.0, P_{99}[M_2]) = +\CalibDeltaLnZCrit$ achieves a \CalibMFPR\% false-positive rate and a \CalibMTPR\% true-positive rate. Even on realistic, seasonally gapped multi-band cadences, a genuinely coherent doublet is never misclassified as a damped stochastic oscillator, and vice versa.
+
+The fair amplitude-modulated comparator ($M_{1,\mathrm{AM}}$, $N = \NInjMAM$) behaves as designed: synthetic light curves with smooth quadratic seasonal amplitude modulation yield $\Delta\ln Z(M_{1,\mathrm{AM}} - M_2) \in [\CalibMAMMin, +\CalibMAMMax]$ (median $\CalibMAMMed$), placing smooth deterministic modulation near evidence parity with $M_2$. Consequently, any real star exhibiting $\Delta\ln Z(M_{1,\mathrm{AM}} - M_2) \ll -10$ cannot be explained by slow seasonal amplitude modulation alone and requires genuine stochastic phase and amplitude wandering.
+
+Empirical quality-factor recovery directly validates Equation~(\ref{eq:qres}). Against a median resolution boundary $Q_{\rm res} = \CalibQResMed$ across the three windows, synthetic oscillators with $Q_{\rm true} = 2$ are resolved ($Q_{95} \le Q_{\rm res}$) in \CalibQTwoResPct\% of realizations with an unbiased median recovered $Q_{50} = \CalibQTwoMed$. At the resolution boundary $Q_{\rm true} = 5$, the resolved fraction drops sharply to \CalibQFiveResPct\% (median $Q_{50} = \CalibQFiveMed$), and falls to $0.0\%$ at $Q_{\rm true} = 15$ (median $Q_{50} = 14.57$) and $Q_{\rm true} = 50$ (median $Q_{50} = 32.93$), where the pipeline properly flags $Q$ as a lower limit. Finally, all \NInjMThree{} synthetic linear period-drift injections ($\dot{P}_{\rm true} = -0.2, -0.5, -1.5\ \mathrm{d\ yr}^{-1}$) are decisively recovered over $M_2$, with $\Delta\ln Z(M_3 - M_2)$ spanning $+\CalibMThreeMin$ to $+\CalibMThreeMax$ (medians $+11.7$, $+25.6$, and $+59.9$, respectively).
+
+% =====================================================================
+\section{Cool Post-AGB Benchmark Results}\label{sec:cool_results}
+% =====================================================================
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig1_hrd_stratified.pdf}
+\caption{Hertzsprung--Russell diagram of the astrometrically vetted post-AGB sample combining the \NCoolRUWEClean{} cool stars with $\mathrm{RUWE} \le 2.5$ (circles: oscillatory $M_2$; open diamonds: red-noise/border $M_4$) and the \NHotTESS{} hot central stars from the \textit{TESS} census (squares). Five cool protoplanetary nebulae with $\mathrm{RUWE} > 2.5$ or missing \textit{Gaia} parallaxes are excluded from the luminosity axis. Dashed and dotted horizontal lines mark the canonical post-AGB ($2500\,L_\odot$) and post-RGB ($1000\,L_\odot$) luminosity thresholds.\label{fig:hrd}}
+\end{figure}
+
+All \NCoolTargets{} cool targets converged cleanly across all six models with zero \texttt{maxcall} truncations (\NHitMaxcall{} / \NCoolTargets{}) and minimum effective sample sizes ranging from $\mathrm{ESS}_{\min} = \MinESS$ (IRAS~05341+0852) to $\MaxESS$ (IRAS~04296+3429). Figure~\ref{fig:hrd} displays the astrometrically vetted sample across the cool-to-hot post-AGB track, Figure~\ref{fig:casestudy} illustrates representative multi-band light curves and WWZ time-frequency maps, Figure~\ref{fig:sigmaq} presents the posterior amplitude and damping distributions, and Figure~\ref{fig:ladder} compares the evidence ladder across all \NCoolTargets{} stars. Complete numerical results are compiled in Table~\ref{tab:cool_bayes}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_case_study_3star.pdf}
+\caption{Detrended multi-band light curves (left) and Weighted Wavelet Z-transform time--period maps (right) for the three highest-cadence cool targets: the low-luminosity red-noise object IRAS~21289+5815 (top), the 16.96~yr baseline C-rich shell IRAS~04296+3429 (middle), and the large-amplitude pulsator IRAS~22272+5435 (bottom). Dashed horizontal cyan lines mark the global GLS primary period $P_1$. None of the targets sustain dual simultaneous coherent period ridges above the AR(1) 99\% threshold.\label{fig:casestudy}}
+\end{figure*}
+
+\input{tables/tab2_ladder.tex}
+
+\subsection{Decisive Rejection of Stationary and Smoothly Modulated Beating}\label{sec:beating_rejected}
+
+Six of the \NCoolTargets{} stars exhibit GLS secondary-to-primary period ratios within the classical close-doublet regime ($0.86 \le P_2/P_1 \le 1.16$): AFGL~2688 ($0.924$), IRAS~04296+3429 ($0.908$), IRAS~05113+1347 ($0.940$), IRAS~22223+4327 ($1.051$), IRAS~22272+5435 ($0.916$), and IRAS~Z02229+6208 ($1.058$). Despite these close Fourier peaks, the damped stochastic oscillator $M_2$ decisively outperforms both stationary two-mode beating $M_1$ ($\Delta\ln Z_{M_1-M_2} = -19.2$ to $-1776.5$) and the fair seasonally modulated comparator $M_{1,\mathrm{AM}}$ ($\Delta\ln Z_{M_{1,\mathrm{AM}}-M_2} = -28.4$ to $-1779.6$) in \NSHOBeatsAM{} out of \NCoolTargets{} stars (Figure~\ref{fig:ladder}). Single-mode harmonic pulsation ($M_0$) is similarly ruled out in every case ($\Delta\ln Z_{M_0-M_2} \le -21.4$).
+
+Non-parametric diagnostics reinforce the Bayesian result. Across the entire cool sample, the AR(1)-calibrated WWZ dual-ridge persistence fraction is identically $0.00$, indicating that no star maintains two simultaneous coherent frequency ridges above the 99\% correlated-noise surface. Even where the Breger phase-lag test registers large phase jumps (eight stars, $1.82\text{--}3.05$~rad), these shifts reflect stochastic phase diffusion over $2\text{--}6$ cycles rather than periodic beat-node reversals.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig4_sigma_Q_coherence.pdf}
+\caption{Importance-weighted $M_2$ posterior parameters for the \NCoolTargets{} cool benchmarks. Left: stochastic rms amplitude $\sigma_{50}$ (with 95\% credible intervals) versus primary period $P_1$, colored logarithmically by $\sigma_{50}/A_{\rm puls}$; circles denote the six confirmed oscillatory SHO pulsators ($\Delta\ln Z_{M_2-M_4} \ge 5$) and diamonds denote red-noise/border targets. Right: damping quality factor $Q_{50}$ versus observing baseline $T_{\rm base}$ compared against the analytic resolution boundary $Q_{\rm res} = 0.16\,T_{\rm obs}/P$ (evaluated at $P = 80$~d) and the critical-damping floor $Q = 0.5$. Five oscillatory stars yield resolved finite $Q$, while IRAS~23304+6147 (open triangle) yields a lower limit $Q > 6.1$.\label{fig:sigmaq}}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../figures/fig5_comparator_ladder.pdf}
+\caption{Bayesian log-evidence differences across the \NCoolTargets{} cool targets comparing $M_1$ (dark blue), $M_{1,\mathrm{AM}}$ (orange), and aperiodic red noise $M_4$ (teal) against the oscillatory stochastic oscillator $M_2$. Negative values favor $M_2$. The dashed horizontal rule separates the six confirmed oscillatory stochastic pulsators (top) from the four strongly damped border targets and two aperiodic $M_4$-dominated light curves (bottom).\label{fig:ladder}}
+\end{figure}
+
+\subsection{Separation of Oscillatory Stochastic Pulsators and Red-Noise Systems}\label{sec:osc_vs_rn}
+
+Comparing the oscillatory SHO model ($M_2$) against aperiodic Mat\'ern-3/2 red noise ($M_4$) cleanly partitions the \NCoolTargets{} cool stars into three physical regimes (Table~\ref{tab:cool_bayes} and Figure~\ref{fig:ladder}):
+
+\begin{enumerate}
+    \item \textbf{Confirmed Oscillatory Stochastic Pulsators ($N = \NOscillatoryVsRedNoise$):} Six carbon-rich shells (AFGL~2688, IRAS~04296+3429, IRAS~19500$-$1709, IRAS~22223+4327, IRAS~22272+5435, and IRAS~23304+6147) decisively prefer $M_2$ over aperiodic red noise by $\Delta\ln Z_{M_2-M_4} = +\OscDlnZMFMin$ to $+\OscDlnZMFMax$, while simultaneously rejecting $M_1$ by $\OscDlnZOneTwoMin\text{--}\OscDlnZOneTwoMax$ log-units and $M_{1,\mathrm{AM}}$ by $\OscDlnZAMMin\text{--}\OscDlnZAMMax$ log-units. Their stochastic rms amplitudes span $\sigma_{50} = \OscSigmaMin\text{--}\OscSigmaMax$~mag (median $0.038$~mag), tracking the well-known amplitude increase toward cooler $T_{\rm eff}$ and longer periods \citep{Hrivnak2010}. Five of these six stars yield resolved finite quality factors well below their baseline limits ($Q_{50} = \OscQMin\text{--}\OscQMax$, corresponding to coherence lifetimes $\tau_{\rm coh} = Q P_1 / \pi \approx 0.6\text{--}2.0$ pulsation cycles, or $\sim 24\text{--}160$~d): IRAS~22272+5435 ($Q_{50} = 1.81\,[1.22, 2.57]$), AFGL~2688 ($1.90\,[1.21, 3.00]$), IRAS~19500$-$1709 ($2.12\,[1.42, 2.98]$), IRAS~22223+4327 ($3.58\,[2.35, 5.25]$), and IRAS~04296+3429 ($6.35\,[3.91, 10.31]$ over a $16.96$~yr baseline). The sixth star, IRAS~23304+6147, displays higher coherence ($Q_{50} = 4.82$, $Q_{95} = 7.97 > Q_{\rm res} = 6.13$) and is conservatively reported as a lower limit $Q > 6.1$. Prior-sensitivity tests using the bounded log-uniform $Q$ prior shift $Q_{50}$ by only $0.4\%\text{--}4.3\%$ across all six stars.
+
+    \item \textbf{Strongly Damped Border Shells ($N = \NRedNoiseBorder$):} Four carbon-rich shells (IRAS~05113+1347, IRAS~05341+0852, IRAS~07134+1005, and IRAS~Z02229+6208) strongly reject coherent beating ($\Delta\ln Z_{M_1-M_2} = -19.2$ to $-443.1$) but show statistically inconclusive preference between $M_2$ and $M_4$ ($|\Delta\ln Z_{M_2-M_4}| = 0.4\text{--}2.9$). Their fitted quality factors are low ($Q_{50} = 1.32\text{--}2.09$), and two of them (IRAS~05341+0852 with $N = 88$ and IRAS~05113+1347 with $N = 115$) are the most sparsely sampled light curves in the sample, limiting spectral contrast between a heavily damped oscillator and an aperiodic red-noise process.
+
+    \item \textbf{Aperiodic Red-Noise-Dominated Survey Light Curves ($N = \NRedNoiseStrong$):} The two non-Hrivnak light curves decisively favor aperiodic red noise $M_4$ over $M_2$. IRAS~20000+3239 (dominated by ASAS-SN \texttt{SP2} and single-band ZTF $zg$) yields $\Delta\ln Z_{M_2-M_4} = -63.1$, with its primary GLS seed $P_1 = 249.0$~d sitting against the 250~d search ceiling and $Q_{50} = 0.66\,[0.51, 0.95]$ approaching critical damping. IRAS~21289+5815 (ZTF $zg, zr, zi$, $L = 22.3\,L_\odot$) favors $M_4$ by $\Delta\ln Z_{M_2-M_4} = -417.4$; forced onto the $M_2$ prior, its posterior pegs directly against the $Q = 0.50$ critical-damping floor ($Q_{50} = 0.503\,[0.500, 0.514]$) and the $\sigma = 1.0$~mag upper wall ($\sigma_{50} = 0.993\,[0.964, 1.000]$~mag), confirming that its large-amplitude irregular variability is non-oscillatory.
+\end{enumerate}
+
+Across all \NCoolTargets{} stars, the secondary-to-primary optical passband scaling $s_b$ is tightly recovered in the physical range $\BandScaleMin\text{--}\BandScaleMax$ (median $\BandScaleMed$), confirming smaller pulsation amplitudes at redder wavelengths ($R_C$ or $zr$ relative to $V$ or $zg$) consistent with photospheric temperature variation \citep{Hrivnak2010}.
+
+\subsection{Preprocessing Robustness}\label{sec:robustness}
+
+Across all \NRobVariants{} star-variant fits spanning \texttt{linear}, \texttt{spline500}, \texttt{clip3sig}, \texttt{v\_only}, and \texttt{single\_band} reductions, \NRobFlips{} variants flip the $M_1$-versus-$M_2$ model-selection verdict above $\Delta\ln Z = -5$. Median fractional shifts in $\sigma_{50}$ relative to the primary reduction are $-\RobClipMedPct\%$ under $3\sigma$ clipping, $-\RobSplineMedPct\%$ under 500~d spline detrending, and $-\RobVOnlyMedPct\%$ when restricted exclusively to $V$-band photometry. In particular, clipping a single faint $+2.4$~mag ZTF $zr$ outlier in IRAS~04296+3429 changes $\sigma_{50}$ by only $-0.8\%$ (from $0.0401$ to $0.0398$~mag) while strengthening the preference for $M_2$ over $M_1$ from $\Delta\ln Z = -133.4$ to $-201.2$. Larger negative shifts in the \texttt{single\_band} check (median $-\RobSingleBandMedPct\%$) occur as expected whenever the richest single filter is the redder $R_C$ or $zr$ passband whose intrinsic pulsation amplitude is smaller by $s_b \approx 0.61\text{--}0.89$.
+
+\subsection{Secular Period-Drift Upper Limits and Random-Walk Floors}\label{sec:drift}
+
+Table~\ref{tab:drift_ep} and Figure~\ref{fig:drifttess} (left panel) present the secular period-drift audit. Across all \NCoolTargets{} cool targets, the linear-chirp model $M_3$ is strongly rejected relative to $M_2$ ($\Delta\ln Z_{M_3-M_2} = -19.4$ to $-1797.0$), every Lombard--Koen regression slope is consistent with zero ($\mathrm{S/N} = 0.02\text{--}1.57$), and \NHThreeDriftDetections{} / \NCoolTargets{} stars clear the secular-drift detection gate.
+
+Profile-likelihood 95\% upper limits rule out rapid thermal-pulse-scale period evolution ($|\dot{P}| > 0.6\ \mathrm{d\ yr}^{-1}$) in \NDriftBelowTP{} of the \NCoolTargets{} stars: IRAS~04296+3429 ($|\dot{P}|_{95} = \DriftULMin\ \mathrm{d\ yr}^{-1}$), IRAS~19500$-$1709 ($\DriftULSecond\ \mathrm{d\ yr}^{-1}$), IRAS~05341+0852 ($0.110\ \mathrm{d\ yr}^{-1}$), IRAS~22223+4327 ($0.136\ \mathrm{d\ yr}^{-1}$), AFGL~2688 ($0.253\ \mathrm{d\ yr}^{-1}$), and IRAS~23304+6147 ($0.578\ \mathrm{d\ yr}^{-1}$). Comparing these limits against our exact-window Eddington--Plakidis simulations shows why quiescent post-AGB evolution remains masked on $\sim 10$~yr baselines. For the ten Hrivnak shell benchmarks, modest cycle-to-cycle period jitter of $\epsilon/P = 0.002$ generates 99th-percentile spurious drift floors of $0.008\text{--}0.205\ \mathrm{d\ yr}^{-1}$, rising to $\EPFloorMidMin\text{--}\EPFloorMidMax\ \mathrm{d\ yr}^{-1}$ at $\epsilon/P = 0.0136$. Because typical quiescent blueward crossing rates for $0.55\text{--}0.60\,M_\odot$ post-AGB tracks correspond to $|\dot{P}| \sim 10^{-3}\text{--}10^{-2}\ \mathrm{d\ yr}^{-1}$ \citep{MillerBertolami2016,Fadeyev2019}, stochastic cycle jitter dominates the apparent $O-C$ curvature by an order of magnitude on decade timescales.
+
+\input{tables/tab3_drift_ep.tex}
+
+% =====================================================================
+\section{Hot Post-AGB Central Star \textit{TESS} Census}\label{sec:tess_results}
+% =====================================================================
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig6_drift_and_tess.pdf}
+\caption{Left: 95\% profile-likelihood upper limits on linear period drift $|\dot{P}|_{95}$ (blue circles) and 99th-percentile Eddington--Plakidis random-walk floors at $\epsilon/P = 0.0136$ (orange triangles) for the \NCoolTargets{} cool benchmarks compared against the $0.6\ \mathrm{d\ yr}^{-1}$ thermal-pulse regime (dashed line). Right: 99.9\% moving-block-bootstrap coherent amplitude upper limits ($A_{99.9}$) versus $T_{\rm eff}$ for the \NHotTESS{} hot post-AGB central stars observed by \textit{TESS}, distinguishing \texttt{SPOC\_verified} nulls (blue squares), \texttt{QLP\_unverified} nulls (teal circles), and the unverified QLP candidate BD+13~2491 (orange star) relative to the 10~mmag radial pulsation ceiling of \citet{Fadeyev2019}.\label{fig:drifttess}}
+\end{figure*}
+
+Results of the \NHotTESS{}-star \textit{TESS} hot central-star census are listed in Table~\ref{tab:tess_hot} and plotted in the right panel of Figure~\ref{fig:drifttess}. Applying the per-sector quadratic detrend, 3~d moving-block bootstrap significance threshold, orbit-alias guard, and multi-sector stability requirement yields \NHotNulls{} strict non-detections out of \NHotTESS{} targets across periods of $0.1\text{--}10.0$~d. Coherent 99.9\% amplitude upper limits span $A_{99.9} = \HotULMinMmag\text{--}\HotULMaxMmag$~mmag with a sample median of \HotMedianULMmag~mmag.
+
+Five targets place stringent constraints well below the 10~mmag radial pulsation ceiling predicted for hot post-AGB envelopes \citep{Fadeyev2019}: LSE~148 ($1.19$~mmag across 5 sectors), CD$-$68~2300 ($1.20$~mmag across 6 \texttt{SPOC\_verified} sectors), BD+13~2491 ($1.59$~mmag across 2 sectors), LSE~237 ($3.44$~mmag across 7 sectors), and PG~1704+222 ($4.00$~mmag across 3 sectors). Two additional multi-sector targets approach the same boundary: IRAS~2946$-$0005 ($12.73$~mmag, \texttt{SPOC\_verified}) and LS~4825 ($18.59$~mmag). All three \texttt{SPOC\_verified} central stars return strict nulls.
+
+Only a single target, BD+13~2491 ($T_{\rm eff} = 10{,}471$~K, $L = 2855\,L_\odot$, $\mathrm{RUWE} = 0.798$), clears the 99.9\% bootstrap threshold and multi-sector confirmation criterion, exhibiting a coherent signal at $P = \BDCandPeriod$~d with peak semi-amplitude $\BDCandAmpMmag$~mmag ($A_{99.9} = \BDCandULMmag$~mmag) recovered independently in both available \textit{TESS} sectors ($N_{\rm conf} = 2$). However, because BD+13~2491 relies exclusively on QLP full-frame photometry lacking FITS \texttt{CROWDSAP} contamination metadata, we classify it strictly as an unverified candidate variable. Given the large $21''$ \textit{TESS} pixel scale and the high incidence of ellipsoidal or rotational variables in field stars near the Galactic plane, targeted SPOC pixel-level centroid analysis, high-resolution imaging, and multi-epoch radial velocities are required before attributing this $2.63$~d periodicity to intrinsic post-AGB pulsation.
+
+\input{tables/tab4_tess.tex}
+
+% =====================================================================
+\section{Discussion and Limitations}\label{sec:discussion}
+% =====================================================================
+
+\subsection{Physical Origin of Low-$Q$ Damping in Cool Post-AGB Shells}\label{sec:physics_q}
+
+The central physical finding of this study is that cool F- and G-type carbon-rich post-AGB pulsators do not behave as phase-coherent multi-mode clocks over decade baselines. Instead, the six stars that clearly separate from aperiodic red noise are well described by a stochastically excited damped harmonic oscillator with low quality factors ($Q_{50} = \OscQMin\text{--}\OscQMax$, plus $Q > 6.1$ in IRAS~23304+6147). A quality factor $Q \sim 2\text{--}6$ corresponds to an $e$-folding amplitude and phase memory of only $Q/\pi \approx 0.6\text{--}2.0$ pulsation cycles.
+
+This rapid decoherence is physically consistent with the interior structure of cool post-AGB stars. At $T_{\rm eff} \approx 5000\text{--}6600$~K and $L \approx 2300\text{--}6200\,L_\odot$, the stellar envelope contains only $\sim 10^{-3}\text{--}10^{-2}\,M_\odot$ of hydrogen-rich gas distributed over a radius of $30\text{--}100\,R_\odot$. In this high-$L/M$ regime, the local thermal timescale in the outer envelope becomes comparable to the dynamical pulsation period, causing strong non-adiabatic energy exchange, nonlinear atmospheric shocks, and large-scale convective cell turnover on timescales of a few cycles \citep{Fadeyev2019,Hrivnak2022}. Those same nonlinear processes continuously perturb the pulsation phase and amplitude, naturally broadening the Fourier line profile into the close-doublet morphology ($P_2/P_1 \approx 0.91\text{--}1.06$) previously noted in deterministic periodogram studies.
+
+Viewed alongside the hot-star \textit{TESS} census, our results trace a clear empirical shift across the post-AGB horizontal track (Figure~\ref{fig:hrd}): cool shells at $5000\text{--}6600$~K show large-amplitude ($30\text{--}100$~mmag rms) low-$Q$ stochastic oscillations, whereas hot central stars at $10{,}500\text{--}27{,}700$~K exhibit widespread photometric quiescence down to $1.2\text{--}4.0$~mmag in the best-sampled targets, matching the theoretical quenching of radial kappa-mechanism driving as the partial ionization zones retreat into negligible envelope mass \citep{Fadeyev2019}.
+
+\subsection{Methodological Implications and Sample Limitations}\label{sec:limitations}
+
+Four explicit limitations bound the scope of our conclusions and motivate follow-up work:
+
+\begin{enumerate}
+    \item \textbf{Cool Sample Size and Composition ($N = \NCoolTargets$, 11 Shells):} Although our master catalog contains \NCatalogTotal{} objects including \NKluskaDisc{} disc binaries from \citet{Kluska2022}, only \NCoolTargets{} stars satisfied our simultaneous epoch, passband, and baseline thresholds, and zero disc binaries entered the cool benchmark sample. Furthermore, enforcing $\mathrm{RUWE} \le 2.5$ removed \NCoolRUWEExclude{} of the \NCoolTargets{} cool stars from luminosity-based evolutionary classification. We therefore cannot test whether post-AGB disc binaries or low-luminosity post-RGB stars follow a distinct $Q$--$L$ or $\sigma$--$L$ scaling; doing so will require extending multi-band decade-long photometry to astrometrically vetted post-RGB and disc-binary samples.
+
+    \item \textbf{Prior-Wall Diagnostics on Non-Oscillatory Survey Data:} Two cool targets lacking pointed Valparaiso photometry (IRAS~20000+3239 and IRAS~21289+5815) strongly preferred aperiodic red noise ($M_4$) and hit model boundaries ($P_1 = 249.0$~d against the 250~d search cap; $Q = 0.503$ and $\sigma = 0.993$~mag against the $M_2$ prior walls). Rather than representing a pipeline failure, these boundary diagnostics highlight why an aperiodic $M_4$ comparator is mandatory whenever GP pulsation models are deployed at scale on wide-field surveys such as ZTF, ASAS-SN, or the Vera C.~Rubin Observatory Legacy Survey of Space and Time (LSST): without $M_4$, irregular dust-obscuration or red-noise variables will be spuriously assigned finite $Q$ values near $0.5$.
+
+    \item \textbf{Damped Border Sensitivity:} Four Hrivnak shells (IRAS~05113+1347, IRAS~05341+0852, IRAS~07134+1005, and IRAS~Z02229+6208) showed $|\Delta\ln Z_{M_2-M_4}| < 3$. Denser seasonal cadence and longer multi-decade baselines are required to separate strongly damped oscillation ($Q \sim 1.3\text{--}2.1$) from pure correlated red noise in these systems.
+
+    \item \textbf{\textit{TESS} QLP Crowding Status:} Fifteen of our \NHotTESS{} hot central stars, including the candidate BD+13~2491, rely on QLP full-frame light curves without \texttt{CROWDSAP} contamination estimates. While this caveat does not weaken the \NHotNulls{} upper limits (blending can only dilute or inject signals, and our moving-block bootstrap limits remain conservative on total aperture flux), confirming BD+13~2491 requires SPOC 2~min target pixel files and spectroscopic vetting.
+\end{enumerate}
+
+% =====================================================================
+\section{Summary and Conclusions}\label{sec:conclusions}
+% =====================================================================
+
+We have conducted a calibrated Bayesian time-series audit of \NCoolTargets{} cool post-AGB benchmarks and \NHotTESS{} hot post-AGB central stars observed by \textit{TESS}. Our principal findings are:
+
+\begin{enumerate}
+    \item \textbf{Exact-Window Identifiability:} Across \NInjPairs{} synthetic multi-band light curves (\NInjFits{} nested-sampling fits) evaluated on real observing cadences, stationary two-mode doublets ($M_1$, $\Delta\ln Z \in [+\CalibMOneMin, +\CalibMOneMax]$) and damped stochastic oscillators ($M_2$, $\Delta\ln Z \in [\CalibMTwoMin, \CalibMTwoMax]$) separate with zero overlap (\CalibMFPR\% false-positive rate and \CalibMTPR\% true-positive rate at $\Delta\ln Z_{\rm crit} = +\CalibDeltaLnZCrit$). Empirical quality-factor completeness validates the baseline resolution limit $Q_{\rm res} \approx 0.16\,T_{\rm obs}/P$.
+
+    \item \textbf{Stochastic Damping Over Coherent Beating:} All \NCoolTargets{} cool stars converge with $\mathrm{ESS}_{\min} = \MinESS\text{--}\MaxESS$ and zero call-budget truncations, and all \NSHOBeatsAM{} decisively favor $M_2$ over both stationary beating ($M_1$) and smoothly amplitude-modulated beating ($M_{1,\mathrm{AM}}$), supported by zero dual-ridge persistence in AR(1)-calibrated WWZ maps and zero verdict flips across \NRobVariants{} preprocessing robustness variants.
+
+    \item \textbf{Finite Quality Factors in Cool Carbon-Rich Shells:} Six carbon-rich shells decisively favor oscillatory stochastic forcing over aperiodic Mat\'ern-3/2 red noise ($\Delta\ln Z_{M_2-M_4} = +\OscDlnZMFMin$ to $+\OscDlnZMFMax$), yielding $\sigma_{50} = \OscSigmaMin\text{--}\OscSigmaMax$~mag, five resolved finite quality factors ($Q_{50} = \OscQMin\text{--}\OscQMax$), and one resolution lower limit ($Q > 6.1$ for IRAS~23304+6147). Four shells lie in a strongly damped border zone ($|\Delta\ln Z_{M_2-M_4}| < 3$), and two non-Hrivnak survey light curves favor aperiodic red noise.
+
+    \item \textbf{Secular Drift Limits and Astrometric Caution:} Zero cool targets exhibit secular period drift clearing Eddington--Plakidis random-walk floors ($\EPFloorMidMin\text{--}\EPFloorMidMax\ \mathrm{d\ yr}^{-1}$ at $\epsilon/P = 0.0136$ for Hrivnak shells), while six stars place 95\% upper limits below $0.6\ \mathrm{d\ yr}^{-1}$ (down to $\DriftULMin\ \mathrm{d\ yr}^{-1}$ for IRAS~04296+3429). Enforcing \textit{Gaia} DR3 $\mathrm{RUWE} \le 2.5$ excludes \NCoolRUWEExclude{} of \NCoolTargets{} cool targets from parallax-based luminosity classification, underscoring the risk of unvetted astrometry in nebulous protoplanetary nebulae.
+
+    \item \textbf{Hot Central-Star Photometric Quiescence:} Among \NHotTESS{} hot post-AGB stars ($T_{\rm eff} = \HotTeffMin\text{--}\HotTeffMax$~K) observed across \NHotSectorsTot{} \textit{TESS} sector-star light curves, \NHotNulls{} return strict nulls on periods of $0.1\text{--}10.0$~d (median $A_{99.9} = \HotMedianULMmag$~mmag), with \NHotSubTenMmag{} stars probing strictly below 10~mmag ($1.19\text{--}4.00$~mmag). The sole multi-sector detection, BD+13~2491 ($P = \BDCandPeriod$~d, $\BDCandAmpMmag$~mmag), derives from unverified QLP photometry and warrants targeted SPOC and spectroscopic follow-up.
+\end{enumerate}
+
+\begin{acknowledgments}
+This research made use of archival optical photometry published through the VizieR catalog service at CDS, Strasbourg, France, observations obtained with the Samuel Oschin 48-inch Telescope at Palomar Observatory as part of the Zwicky Transient Facility project, public light curves from the All-Sky Automated Survey for Supernovae (ASAS-SN), astrometric data from the European Space Agency mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), and space-based photometry from the NASA \textit{TESS} mission obtained through the Mikulski Archive for Space Telescopes (MAST). All pipeline source code, locked \texttt{v3.7} posterior tables, and figure-generation scripts are archived openly in the project repository for full reproducibility.
+\end{acknowledgments}
+
+\begin{contribution}
+Z.H.S. conceived the study, designed and validated the Bayesian nested-sampling and injection-calibration pipeline, performed the \textit{TESS} and archival multi-band analyses, generated the figures and tables, and wrote the manuscript.
+\end{contribution}
+
+\facilities{Gaia, TESS, PO:1.2m (ZTF), ASAS-SN}
+
+\software{Astropy \citep{Astropy2022}, celerite2 \citep{ForemanMackey2017,ForemanMackey2018}, dynesty \citep{Speagle2020}, Lightkurve \citep{Lightkurve2018}}
+
+\bibliography{references}
+\bibliographystyle{aasjournalv7}
+
+\end{document}
