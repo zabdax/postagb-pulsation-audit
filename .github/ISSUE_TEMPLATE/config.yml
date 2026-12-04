@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reproduction guide
+    url: https://github.com/zabdax/postagb-pulsation-audit/blob/main/docs/REPRODUCING.md
+    about: The four reproduction levels and what to expect from each.
+  - name: Provenance of every number
+    url: https://github.com/zabdax/postagb-pulsation-audit/blob/main/docs/PROVENANCE.md
+    about: The verified chain from the raw archives to the PDF.

@@ -5,8 +5,8 @@ There are four levels. Each one trusts less than the one before it.
 | Level | What it proves | Time | Needs |
 |---|---|---|---|
 | **0. Checksums** | The data, pipeline and frozen results are exactly what was published. | seconds | Python (or `sha256sum`) |
-| **1. Numbers** | Every number, table and figure in the paper follows from the frozen results. | < 1 min | `numpy pandas pyarrow scipy` (+ `matplotlib` for figures) |
-| **2. Manuscript** | The PDF builds cleanly and passes the 10-gate submission check. | ~1 min | a TeX engine + `pymupdf` |
+| **1. Numbers** | Every number, table and figure in the paper follows from the frozen results. | ~1 min | `numpy pandas pyarrow scipy` (+ `matplotlib` for figures) |
+| **2. Manuscript** | The PDF builds cleanly and passes the 12-gate submission check. | ~5 min | Tectonic + `pymupdf` + `pytest` |
 | **3. Full rerun** | The frozen results follow from the raw photometry under the stated models. | ~1.2 h on 15 runners | GitHub Actions (or ~12 h on 4 cores) |
 
 ```bash
@@ -31,9 +31,10 @@ python scripts/polish_figures_v37.py      # redraws paper/figures/*.pdf from res
 python scripts/make_numbers_ledger.py     # rewrites docs/NUMBERS.md
 ```
 
-`check_reproducibility.py` regenerates `paper/macros.tex` and
-`paper/tables/tab{1..4}_*.tex` from `results/v37/` and requires them to be
-byte-identical to the committed files. It always restores the committed bytes
+`check_reproducibility.py` regenerates `paper/macros.tex`,
+`paper/tables/tab{1..4}_*.tex`, the appendix tables `tabA{1..3}_*.tex` and the
+machine-readable tables in `results/paper_tables_mrt/` from `results/v37/` and
+`results/validation_v37_stress/`, and requires them to be byte-identical to the committed files. It always restores the committed bytes
 afterwards. The same check runs in CI on every push
 ([`.github/workflows/verify.yml`](../.github/workflows/verify.yml)).
 
@@ -46,25 +47,33 @@ matplotlib versions because of embedded metadata.
 
 ```bash
 cd paper
-tectonic main.tex                 # or: pdflatex main && bibtex main && pdflatex main && pdflatex main
+tectonic main.tex
 cd ..
-python scripts/verify_gate4_v37.py
+python scripts/verify_final_v37.py
 ```
 
-`verify_gate4_v37.py` runs ten gates:
+`verify_final_v37.py` runs twelve gates:
 
-1. abstract length
-2. citation keys and BibTeX output
-3. table column counts
-4. macro and ESS parity with the frozen CSVs
-5. prose hygiene
-6. LaTeX log (no errors, no undefined references, no overfull box over 10 pt)
-7. figure text clean and the display-clip note in the caption only
-8. `main.bbl` present
-9. AASTeX/AJ venue block
-10. compiled page count
+1. abstract length (AJ limit 250 words)
+2. independent likelihood tests (`pytest tests/test_likelihood_math_v37.py`)
+3. every macro defined; cited keys equal BibTeX keys
+4. all seven `deluxetable*` specs, headers and rows; no rotated or clipped pages
+5. macros, tables and MRT files regenerate byte-identically from frozen data
+6. ESS, dense-grid drift limits, Clopper-Pearson and exact Kendall consistency
+7. prose hygiene
+8. LaTeX log clean (worst overfull box under 10 pt)
+9. figures 5-6 and appendix pages render without clipped labels
+10. `main.bbl` present and an arXiv-safe `\graphicspath`
+11. the arXiv tarball compiles from scratch in an isolated directory
+12. the AJ `[linenumbers,twocolumn]` mode compiles, then preprint mode is restored
 
-It also writes page renders to `paper/rendered_gate4/`, which is git-ignored.
+It writes page renders to `paper/rendered_final/` and the arXiv tarball to
+`dist/arxiv_postagb_v37.tar.gz`; both are git-ignored. Tectonic is required
+(the script calls it directly).
+
+`scripts/verify_gate4_v37.py` is the earlier ten-gate check of the pre-audit
+build. It is kept for the record; its Gate 4 compares against the pre-audit
+macros and is expected to fail on the final manuscript.
 
 ## Level 3: full rerun
 

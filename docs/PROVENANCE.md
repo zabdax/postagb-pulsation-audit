@@ -25,7 +25,7 @@ flowchart LR
 | Pipeline code | `kaggle_q1_postagb_pipeline_v37.py`, SHA-256 (LF) `4807793eb4b1ba5b…` (full hash in [`pipeline/SHA256SUMS`](../pipeline/SHA256SUMS)) | Identical, after line-ending normalisation, to the blob in the compute repo at commit `e2feee0`. The same holds for v3.3, v3.4 and v3.6 in `pipeline/history/`. |
 | Compute run | GitHub Actions run [`47267449760`](https://github.com/zabdax/postagb-pulsation-audit-compute/actions/runs/47267449760), head SHA `e2feee0`, Python 3.11, `ubuntu-latest` | `gh run view 47267449760 -R zabdax/postagb-pulsation-audit-compute`: conclusion `success`; jobs listed below. |
 | Deliverables | Artifact `q1_postagb_deliverables.zip`, digest `sha256:a0afe6485d5d37cf5769068950023275b13b9af44917dab5e219599ab7293fa8`, 706,952 bytes | Downloaded fresh with `gh run download 47267449760 -n q1_postagb_deliverables.zip`. All 47 files are byte-identical to `results/v37/` (manifest: [`results/v37/SHA256SUMS`](../results/v37/SHA256SUMS)). |
-| Manuscript numbers | `paper/macros.tex` (87 macros) and Tables 1-4 | `python scripts/check_reproducibility.py` regenerates them from `results/v37/` byte-identically. Ledger: [`NUMBERS.md`](NUMBERS.md). |
+| Manuscript numbers | `paper/macros.tex` (257 macros), Tables 1-4 and A1-A3, MRT tables | `python scripts/check_reproducibility.py` regenerates them from `results/v37/` and `results/validation_v37_stress/` byte-identically. Ledger of the 87 core v3.7 macros: [`NUMBERS.md`](NUMBERS.md). |
 | Manuscript figures | `paper/figures/fig1…fig6.pdf` | Redrawn by `scripts/polish_figures_v37.py` from `results/v37/` only (display-only changes; no model refit). |
 
 Actions artifacts expire after the repository's retention period, so the

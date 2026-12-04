@@ -8,6 +8,7 @@
 *.cls   text eol=lf
 *.yaml  text eol=lf
 *.yml   text eol=lf
+*.svg   text eol=lf
 *.cff   text eol=lf
 *.txt   text eol=lf
 *.sha256 text eol=lf

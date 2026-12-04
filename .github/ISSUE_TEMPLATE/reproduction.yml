@@ -1,0 +1,40 @@
+name: Reproduction problem
+description: A check, script or rerun does not give the documented result.
+labels: ["reproducibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for checking the work. Please run `python scripts/check_reproducibility.py` first and include its full output.
+  - type: dropdown
+    id: level
+    attributes:
+      label: Reproduction level
+      description: See docs/REPRODUCING.md.
+      options:
+        - "0. Checksums"
+        - "1. Numbers (check_reproducibility.py)"
+        - "2. Manuscript (verify_final_v37.py)"
+        - "3. Full pipeline rerun"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact command you ran and its complete output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, and versions of numpy, pandas, scipy, dynesty and celerite2 where relevant.
+    validations:
+      required: true

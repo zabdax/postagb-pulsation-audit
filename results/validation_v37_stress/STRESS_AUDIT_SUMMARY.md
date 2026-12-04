@@ -4,7 +4,7 @@
 
 **Execution Provenance:**
 - **Audit 1 & Audit 5:** Executed locally (Windows, Python 3.12.10) and verified independently in CI (GitHub Actions Ubuntu, Python 3.11).
-- **Audits 2, 3 & 4:** Sharded across GitHub Actions (`zabdax/postagb-pulsation-audit-compute`, branch `stress-audit-v37`, commit `0aacb8d`, run `47367107582`, artifact bundle unpacked in `results/validation_v37_stress/_cloud_bundle/`). Audit 4 was also executed independently end-to-end on local Windows and agreed with the cloud run within standard `dynesty` Monte Carlo scatter ($|\Delta\ln Z| < 1.0\text{ nat}$ across all 18 fits).
+- **Audits 2, 3 & 4:** Sharded across GitHub Actions (`zabdax/postagb-pulsation-audit-compute`, branch `stress-audit-v37`, commit `0aacb8d`, run `47367107582`, artifact bundle unpacked locally in `results/validation_v37_stress/_cloud_bundle/`, not published; its top-level files are the ones in this folder). Audit 4 was also executed independently end-to-end on local Windows and agreed with the cloud run within standard `dynesty` Monte Carlo scatter ($|\Delta\ln Z| < 1.0\text{ nat}$ across all 18 fits).
 
 ---
 
@@ -27,7 +27,7 @@
 
 ## Audit 1: Independent Dense-Matrix Likelihood & Math Verification
 
-Implemented in [test_likelihood_math_v37.py](../../tests/test_likelihood_math_v37.py) (`pytest -v tests/test_likelihood_math_v37.py` -> **5 passed in 79.57 s** on latest local verification, earlier logged in [pytest_audit1.log](./pytest_audit1.log) in 53.73 s; **5 passed in 15.20 s** on GitHub Actions Linux).
+Implemented in [test_likelihood_math_v37.py](../../tests/test_likelihood_math_v37.py) (`pytest -v tests/test_likelihood_math_v37.py` -> **5 passed in 79.57 s** on latest local verification, earlier logged in `pytest_audit1.log` (local console log, not published) in 53.73 s; **5 passed in 15.20 s** on GitHub Actions Linux).
 
 ### 1.1 Woodbury Eq. (1) vs Dense Cholesky (`N = 120`, 3 bands, unequal uncertainties, $s_b \neq 1$, nonzero jitter)
 Evaluated exact $\ln \mathcal{N}(\mathbf{y} \mid \mathbf{0}, \mathbf{D} + \mathbf{X}\boldsymbol{\Lambda}\mathbf{X}^\top)$ via `scipy.linalg.cho_factor`/`cho_solve` against `pipeline`'s Woodbury Eq. (1) ([audit1_eq1_errors.json](./audit1_eq1_errors.json)):
