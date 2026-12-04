@@ -5,7 +5,7 @@ There are four levels. Each one trusts less than the one before it.
 | Level | What it proves | Time | Needs |
 |---|---|---|---|
 | **0. Checksums** | The data, pipeline and frozen results are exactly what was published. | seconds | Python (or `sha256sum`) |
-| **1. Numbers** | Every number, table and figure in the paper follows from the frozen results. | < 1 min | `numpy pandas pyarrow` (+ `matplotlib` for figures) |
+| **1. Numbers** | Every number, table and figure in the paper follows from the frozen results. | < 1 min | `numpy pandas pyarrow scipy` (+ `matplotlib` for figures) |
 | **2. Manuscript** | The PDF builds cleanly and passes the 10-gate submission check. | ~1 min | a TeX engine + `pymupdf` |
 | **3. Full rerun** | The frozen results follow from the raw photometry under the stated models. | ~1.2 h on 15 runners | GitHub Actions (or ~12 h on 4 cores) |
 

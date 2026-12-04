@@ -1,0 +1,29 @@
+\begin{deluxetable*}{llrrrcrcr}
+\tablecaption{Period-Window and Unguided Occam Validation (Audit 2)\label{tab:a1}}
+\tablewidth{0pt}
+\tabletypesize{\scriptsize}
+\tablehead{
+\colhead{Target} & \colhead{$P_1$ window} & \colhead{$\Delta\ln Z$} & \colhead{$\Delta\ln Z^{\rm norm}$} & \colhead{$\delta\ln Z_{M_2}^{\rm norm}$} & \colhead{$P_{1,50}$ [95\% CI]} & \colhead{$f_{\pm3\%}$} & \colhead{$Q_{50}$ [$Q_{025}, Q_{95}$]} & \colhead{$\mathrm{ESS}_{\min}$} \\
+\colhead{} & \colhead{} & \colhead{($M_1-M_2$)} & \colhead{($M_2-M_4$)} & \colhead{} & \colhead{(d)} & \colhead{} & \colhead{} & \colhead{}
+}
+\startdata
+IRAS 04296+3429 & $\pm3\%$ (locked) & $-$133.75 & +35.90 & +0.00 & 77.17 [76.86, 78.43] & 1.0000 & 6.16 [3.80, 9.92] & 1766 \\
+ & $\pm15\%$ & $-$140.69 & +43.83 & +8.18 & 71.84 [69.43, 74.18] & 0.0002 & 9.07 [4.79, 16.43] & 1809 \\
+ & $\pm10\%$ at $1.05\,P_1$ & $-$138.38 & +40.24 & +3.72 & 75.24 [74.88, 76.79] & 0.0220 & 7.23 [4.29, 12.05] & 1825 \\
+ & $\pm10\%$ at $0.95\,P_1$ & $-$142.99 & +43.67 & +8.49 & 71.92 [69.57, 74.61] & 0.0003 & 8.97 [4.90, 15.84] & 1795 \\
+ & Unguided & $-$142.19 & +44.43 & +8.31 & 71.93 [69.62, 74.36] & 0.0001 & 8.81 [4.84, 16.57] & 2529 \\
+\hline
+IRAS 22272+5435 & $\pm3\%$ (locked) & $-$1489.48 & +19.86 & +0.00 & 131.15 [128.25, 135.60] & 1.0000 & 1.80 [1.24, 2.65] & 1546 \\
+ & $\pm15\%$ & $-$1489.60 & +20.05 & +0.61 & 127.04 [116.37, 140.47] & 0.3475 & 1.85 [1.26, 2.61] & 1635 \\
+ & $\pm10\%$ at $1.05\,P_1$ & $-$1489.41 & +19.92 & +0.04 & 129.85 [125.09, 141.25] & 0.5540 & 1.84 [1.26, 2.61] & 1542 \\
+ & $\pm10\%$ at $0.95\,P_1$ & $-$1490.42 & +20.78 & +0.97 & 126.56 [115.87, 136.52] & 0.3623 & 1.87 [1.30, 2.66] & 1575 \\
+ & Unguided & \nodata & +19.84 & +0.59 & 126.80 [116.05, 140.26] & 0.3467 & 1.83 [1.26, 2.58] & 2203 \\
+\hline
+IRAS 05341+0852 & $\pm3\%$ (locked) & $-$19.32 & $-$1.04 & +0.00 & 52.38 [50.92, 53.90] & 1.0000 & 2.15 [0.91, 5.48] & 1235 \\
+ & $\pm15\%$ & $-$20.16 & +0.59 & +1.57 & 53.14 [45.09, 59.86] & 0.2320 & 2.05 [0.97, 5.34] & 1273 \\
+ & $\pm10\%$ at $1.05\,P_1$ & $-$20.61 & +0.42 & +1.33 & 55.49 [49.89, 60.25] & 0.2560 & 2.07 [0.93, 5.12] & 1285 \\
+ & $\pm10\%$ at $0.95\,P_1$ & $-$20.82 & +0.48 & +1.15 & 49.96 [45.05, 54.42] & 0.3407 & 1.99 [0.87, 4.81] & 1271 \\
+ & Unguided & $-$16.13 & +1.67 & +2.44 & 60.21 [35.26, 96.93] & 0.0928 & 2.00 [0.93, 5.09] & 1918 \\
+\enddata
+\tablecomments{Each star is refit under five $P_1$ (and $P_2$) prior windows with the locked v3.7 likelihoods (\WinNFits{} nested-sampling fits, zero \texttt{maxcall} truncations, $\mathrm{ESS}_{\min} \ge \WinMinESS$). Shifted windows span $\pm 10\%$ around $1.05$ or $0.95$ times the GLS seed, with $P_2$ kept in its locked window. The unguided run uses $P_1, P_2 \in [25, 200]$~d, $n_{\rm live} = 350$, and no analytic Occam term, and refits $M_1$ only for IRAS~04296+3429 and IRAS~05341+0852. $\Delta\ln Z^{\rm norm}$ and $\delta\ln Z_{M_2}^{\rm norm}$ (the change in $\ln Z_{M_2}$ relative to the locked window) are renormalized to the $[15, 250]$~d prior of the main analysis. $f_{\pm3\%}$ is the $M_2$ posterior fraction of $P_1$ inside the locked window. Here $Q_{025}$ and $Q_{95}$ are the 2.5th and 95th posterior percentiles, as in Table~\ref{tab:cool_bayes}. The $\pm 3\%$ rows are independent re-runs of the locked configuration and differ from Table~\ref{tab:cool_bayes} only by nested-sampling scatter.}
+\end{deluxetable*}

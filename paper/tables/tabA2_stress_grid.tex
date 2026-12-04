@@ -1,0 +1,25 @@
+\begin{deluxetable*}{lrcrrrrrr}
+\tablecaption{Expanded Injection-Recovery and Misspecification Grid (Audit 3)\label{tab:a2}}
+\tablewidth{0pt}
+\tabletypesize{\footnotesize}
+\tablehead{
+\colhead{Regime} & \colhead{$k/n$} & \colhead{95\% CI} & \colhead{Med.\ $\Delta\ln Z$} & \colhead{Med.\ $\Delta\ln Z$} & \colhead{Med.\ $Q_{50}$} & \colhead{Secondary} & \colhead{$\mathrm{ESS}_{\min}$} & \colhead{$N_{\rm maxcall}$} \\
+\colhead{} & \colhead{} & \colhead{(\%)} & \colhead{($M_1-M_2$)} & \colhead{($M_2-M_4$)} & \colhead{} & \colhead{$k/n$} & \colhead{} & \colhead{}
+}
+\startdata
+Low amp., $M_1$ & 2/30 & [0.8, 22.1] & +0.2 & +50.8 & 72.56 & 0/30$^{\rm a}$ & 568 & 0 \\
+Low amp., $M_2$ ($Q=2$) & 0/30 & [0.0, 11.6] & $-$183.7 & +7.8 & 2.16 & 19/30$^{\rm b}$ & 570 & 0 \\
+Low amp., $M_2$ ($Q=5$) & 0/30 & [0.0, 11.6] & $-$159.3 & +15.5 & 4.60 & 27/30$^{\rm b}$ & 571 & 0 \\
+$P_2/P_1 = 1.02$, $M_1$ & 4/20 & [5.7, 43.7] & +2.8 & +104.1 & 276.84 & 0/20$^{\rm a}$ & 574 & 1 \\
+$P_2/P_1 = 1.02$, $M_2$ ($Q=2$) & 0/20 & [0.0, 16.8] & $-$484.2 & +12.3 & 2.21 & 14/20$^{\rm b}$ & 540 & 0 \\
+$P_2/P_1 = 1.12$, $M_1$ & 20/20 & [83.2, 100.0] & +28.8 & +82.2 & 41.83 & 0/20$^{\rm a}$ & 578 & 0 \\
+$P_2/P_1 = 1.12$, $M_2$ ($Q=2$) & 0/20 & [0.0, 16.8] & $-$490.8 & +10.3 & 1.88 & 14/20$^{\rm b}$ & 587 & 0 \\
+5\% $4\sigma$ outliers, raw & 10/30 & [17.3, 52.8] & +3.4 & \nodata & 66.04 & 0/30$^{\rm a}$ & 581 & 0 \\
+5\% $4\sigma$ outliers, \texttt{clip3sig} & 22/30 & [54.1, 87.7] & +7.1 & \nodata & 73.05 & 0/30$^{\rm a}$ & 572 & 0 \\
+OU null & 0/30 & [0.0, 11.6] & \nodata & $-$25.3 & 0.56 & 30/30$^{\rm c}$ & 51 & 15 \\
+SHO null ($Q=0.35$) & 0/30 & [0.0, 11.6] & \nodata & $-$19.0 & 0.59 & 28/30$^{\rm c}$ & 97 & 14 \\
+Harm.\ + cubic, \texttt{linear} & 0/30 & [0.0, 11.6] & $-$89.2 & \nodata & 9.30 & 30/30$^{\rm a}$ & 584 & 0 \\
+Harm.\ + cubic, \texttt{spline500} & 0/30 & [0.0, 11.6] & $-$39.0 & \nodata & 14.11 & 29/30$^{\rm a}$ & 581 & 0 \\
+\enddata
+\tablecomments{\StressNReal{} realizations, pooled over the IRAS~07134+1005 (9.31~yr) and IRAS~04296+3429 (16.96~yr) cadences, with exact two-sided 95\% Clopper--Pearson intervals. The primary count $k/n$ is the number of fits with $\Delta\ln Z_{M_1-M_2} \ge 5$: recoveries for injected coherent doublets ($M_1$ and harmonic + cubic rows) and false $M_1$ preferences for injected $M_2$ oscillators. For the Ornstein--Uhlenbeck (\texttt{RealTerm}) and overdamped SHO nulls it is the number of false oscillation detections ($\Delta\ln Z_{M_2-M_4} \ge 5$). Low-amplitude rows use $A = 0.03$~mag. Harmonic + cubic injections add a 20\% second harmonic and a 0.10~mag cubic trend to a coherent doublet. $^{\rm a}$False $M_2$ ($\Delta\ln Z_{M_1-M_2} \le -5$). $^{\rm b}$Oscillation detected ($\Delta\ln Z_{M_2-M_4} \ge 5$). $^{\rm c}$Aperiodic model preferred ($\Delta\ln Z_{M_2-M_4} \le -5$). $N_{\rm maxcall}$ counts fits that reached the injection call ceiling (\StressMaxcallInj{} evaluations); real-star fits use $2.5 \times 10^6$ and never reached it.}
+\end{deluxetable*}
