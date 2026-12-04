@@ -136,7 +136,7 @@ orders them for the reader.
 ```bash
 git clone https://github.com/zabdax/postagb-pulsation-audit
 cd postagb-pulsation-audit
-python -m pip install numpy pandas pyarrow
+python -m pip install numpy pandas pyarrow scipy
 python scripts/check_reproducibility.py
 ```
 
@@ -200,7 +200,8 @@ flowchart LR
     P --> K["calib ×6<br/>558 injections<br/>3 real windows"]
     C & K & T --> S["assemble"]
     S --> R[("results/v37/<br/>47 files")]
-    R --> M["scripts/audit_and_build_v37_paper.py<br/>macros + Tables 1-4"]
+    R --> M["scripts/build_paper_final_v37.py<br/>macros + Tables 1-4, A1-A3"]
+    V[("results/validation_v37_stress/")] --> M
     R --> F["scripts/polish_figures_v37.py<br/>Figures 1-6"]
     M & F --> PDF["paper/main.pdf"]
 ```

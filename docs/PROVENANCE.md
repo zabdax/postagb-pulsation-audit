@@ -12,7 +12,8 @@ flowchart LR
     P["pipeline/<br/>kaggle_q1_postagb_pipeline_v37.py<br/>sha256 4807793e…"] --> B
     B -- "workflow_dispatch" --> C["GitHub Actions<br/>run 47267449760<br/>15 jobs, all success"]
     C -- "artifact<br/>q1_postagb_deliverables.zip" --> D["results/v37/<br/>47 files"]
-    D -- "scripts/audit_and_build_v37_paper.py" --> E["paper/macros.tex<br/>paper/tables/*.tex"]
+    D -- "scripts/build_paper_final_v37.py" --> E["paper/macros.tex<br/>paper/tables/*.tex"]
+    V["results/validation_v37_stress/"] -- "scripts/build_paper_final_v37.py" --> E
     D -- "scripts/polish_figures_v37.py" --> F["paper/figures/*.pdf"]
     E --> G["paper/main.pdf"]
     F --> G
