@@ -1,0 +1,27 @@
+name: verify
+
+# Level 0 + Level 1 of docs/REPRODUCING.md: checksums of the frozen data,
+# pipeline and results, and byte-identical regeneration of every manuscript
+# number and table from results/v37/. Never refits a model; runs in ~1 minute.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproducibility:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q numpy pandas pyarrow
+      - name: Checksums, macros, tables and number ledger
+        run: python scripts/check_reproducibility.py

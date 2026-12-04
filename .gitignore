@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------------------
+# Local-only material (kept on the author's disk, never published)
+# ---------------------------------------------------------------------------
+# _local/ holds: superseded v3.3/v3.6 cloud runs, raw GitHub Actions artifact
+# downloads, the zipped data bundle, re-downloadable FITS/ZTF caches, ad-hoc
+# probe scripts with machine-specific paths, and page renders used during
+# manuscript proofreading.
+_local/
+
+# Re-downloadable archive caches written by acquisition/ scripts
+acquisition/tess_fits/
+acquisition/cool_cache/
+acquisition/tess_fetch_audit.json
+acquisition/hillwig_gaia_coords.csv
+
+# Pipeline working directory (created by pipeline/kaggle_q1_postagb_pipeline_v37.py)
+q1_postagb_output/
+q1_postagb_deliverables.zip
+
+# Zipped bundles: the versioned copy is the extracted data/bundle/kaggle_bundle/.
+# Rebuild the zip with:  python scripts/make_data_bundle.py
+*.zip
+
+# ---------------------------------------------------------------------------
+# Manuscript build products (paper/) -- rebuild with tectonic or latexmk
+# ---------------------------------------------------------------------------
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl
+paper/*.xdv
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/rendered_gate4/
+paper/diagnostic_pages*/
+
+# ---------------------------------------------------------------------------
+# Python / tooling noise
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+*.err
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
