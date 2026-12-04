@@ -563,12 +563,12 @@ def export_mrt(d, a1, a2, a3):
     c, ep, tess = d["cool"], d["ep"], d["tess"]
     t1 = c.sort_values("canon")[["target", "bands", "n_obs", "baseline_yr", "baseline_cycles", "p1",
                                  "p2_over_p1", "teff", "lum", "ruwe", "sed_class", "tier_h2_clean"]]
-    t1.to_csv(MRT / "table1_sample.csv", index=False)
+    t1.to_csv(MRT / "table1_sample.csv", index=False, lineterminator="\n")
     order = np.argsort(-c.dlnz_M2_M4.to_numpy())
     t2 = c.iloc[order][["target", "dlnz_M1_M2", "dlnz_M1AM_M2", "dlnz_M2_M4", "Q_50", "Q_025", "Q_95",
                         "Q_res", "resolved_Q", "sigma_50", "sigma_025", "sigma_975", "s_rc_50", "min_ess",
                         "oscillatory_vs_M4"]]
-    t2.to_csv(MRT / "table2_ladder.csv", index=False)
+    t2.to_csv(MRT / "table2_ladder.csv", index=False, lineterminator="\n")
     ep_by = ep.copy()
     ep_by["canon"] = ep_by.target.map(lambda v: re.sub(r"[\s_]+", "", str(v)).upper())
     ep_by["canon"] = ep_by.canon.map(lambda v: "IRAS" + v if v[:1].isdigit() else v)
@@ -579,14 +579,14 @@ def export_mrt(d, a1, a2, a3):
              "ep_0.0020", "ep_0.0050", "ep_0.0136", "ep_0.0200"]]
     t3 = t3.rename(columns={"pdot_ul95_dpyr": "pdot_ul95_dense2001_dpyr",
                             "pdot_ul95_grid121": "pdot_ul95_grid121_locked_dpyr"})
-    t3.to_csv(MRT / "table3_drift_ep.csv", index=False)
+    t3.to_csv(MRT / "table3_drift_ep.csv", index=False, lineterminator="\n")
     t4 = tess.sort_values("target")[["target", "teff", "n_sectors", "n_cadences", "baseline_d",
                                       "crowdsap_status", "peak_period_d", "peak_power", "thresh_999",
                                       "amp_ul_999_mmag", "n_sectors_confirm", "detections"]]
-    t4.to_csv(MRT / "table4_tess.csv", index=False)
-    a1.to_csv(MRT / "tableA1_period_window.csv", index=False)
-    a2.to_csv(MRT / "tableA2_stress_grid.csv", index=False)
-    a3.to_csv(MRT / "tableA3_alt_models.csv", index=False)
+    t4.to_csv(MRT / "table4_tess.csv", index=False, lineterminator="\n")
+    a1.to_csv(MRT / "tableA1_period_window.csv", index=False, lineterminator="\n")
+    a2.to_csv(MRT / "tableA2_stress_grid.csv", index=False, lineterminator="\n")
+    a3.to_csv(MRT / "tableA3_alt_models.csv", index=False, lineterminator="\n")
     readme = f"""# Machine-readable tables (paper v3.7 final)
 
 Regenerate with `python scripts/build_paper_final_v37.py` (no model refits).
